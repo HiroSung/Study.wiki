@@ -150,14 +150,14 @@
   - 여러 문장을 묶어서 실행하는 코드 블럭의 단위. func 키워드를 사용하여 정의
   - func 뒤에 함수명을 적고 괄호()안에 그 함수에 전달하는 파라미터
   - Pass By XXXXXX
-    . 파라미터를 전달하는 방식은 크게 Pass By Value와 Pass By Reference
-    . Pass By Value
-      + 값 만 전달
-      + 호출하기 전 함수의 값만 그대로 전달
-      + 원본 함수의 값은 변경되지 않음.
-    . Pass By Reference	
-      + 참조 전달. 받을때는 *, 전달할때는 & 기호 사용. 
-      + 호출함수에서 값을 변경하면 원본 함수도 값이 변경됨.		
+    + 파라미터를 전달하는 방식은 크게 Pass By Value와 Pass By Reference
+    + Pass By Value
+      * 값 만 전달
+      * 호출하기 전 함수의 값만 그대로 전달
+      * 원본 함수의 값은 변경되지 않음.
+    + Pass By Reference	
+      * 참조 전달. 받을때는 *, 전달할때는 & 기호 사용. 
+      * 호출함수에서 값을 변경하면 원본 함수도 값이 변경됨.		
       <pre>
       package main
      	func main() {
