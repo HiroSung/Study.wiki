@@ -105,6 +105,45 @@
 	}
     </pre>
 
+### 6. 실습
+  + if
+    <pre>
+    func main() {
+
+	var result bool = false
+	var firstData int = 200
+	var secData int = 500
+
+	thiData := 1000 // var thiData int = 1000
+
+	// if condition {
+	// }
+	if firstData > secData {
+
+	} else {
+
+	}
+
+	if firstData < secData {
+
+	} else if firstData == secData {
+
+	}
+
+	// switch expression {
+	// case condition:
+	// }
+	var dataResult string
+	var sec int = 1
+	switch dataResult {
+	case 1:
+		// what
+	}
+    }
+    </pre>
+
+  + for
+
 ## III. 함수와 컬렉션
 
 
