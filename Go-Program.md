@@ -15,33 +15,37 @@
   * **CSP(Communicating Sequential Processes) 스타일의 Concurrent 프로그래밍 지원**... Thread 처리. 처리데이터 공유
 
 ### 2. Go 설치 및 실행
-		. https://golang.org/dl/
-		. 1.10.3 : why? 첫번째는 주버전.서브버젼(기능추가).빌드버젼(툴.컴파일러로소스에 문제가 없을 경우 올림)
-		. ...msi로 설치하면 좋지만 작업폴더도 만들고 ATOM 설치하여 사용하면 좋음.
-		. ATOM 설치 : https://atom.io/  (또는 Visual Studio Code도 가능)
-			https://git-scm.com/downloads 에서 git을 다운로드하여 설치하면
-			workspace 를 C:\goApp로 지정함
-			Go Programming에 연결될시 github를 사용할 수 있어 용이함.
-			cf) ATOM 사용방법 : https://seoulrain.net/2016/12/05/atomeditor/
+  - https://golang.org/dl/
+  - 1.10.3 : why? 첫번째는 주버전.서브버젼(기능추가).빌드버젼(툴.컴파일러로소스에 문제가 없을 경우 올림)
+  - ~.msi로 설치하면 좋지만 작업폴더도 만들고 ATOM 설치하여 사용하면 좋음.
+  - ATOM 설치 : https://atom.io/  (또는 Visual Studio Code도 가능)
+    + https://git-scm.com/downloads 에서 git을 다운로드하여 설치하면
+    + workspace 를 C:\goApp로 지정함
+    + Go Programming에 연결될시 github를 사용할 수 있어 용이함.
+    + cf) ATOM 사용방법 : https://seoulrain.net/2016/12/05/atomeditor/
+  - 수행방법
+    > go run test.go  > 컴파일
+    > go build test.go > 빌드
+  - Workspace 폴더
+    > C:\GoApp 폴더로 정했다면 bin, src , pkg 폴더가 있어야 함.
 
-		. 수행방법
-			# go run test.go  > 컴파일
-			# go build test.go > 빌드
-		. Workspace 폴더
-			. C:\GoApp 폴더로 정했다면 bin, src , pkg 폴더가 있어야 함.
-	- 프로그래밍의 저장소와 이름
-		. 변수
-			. GO는 메모리에 값을 저장하는 방식
-			. 메모리의 값을 저장하는 대표적인 이름 : 변수
-			. var로 선언
-				var a int
-				var f float32 = 11.
-		. 상수
-			. 한번 저장하면 변경 불가
-			. const 사용하여 선언
-				const C int = 10
-				const S string = "Hi"
-		. Go 키워드(예약어) - 교재 P51 참고
+### 3. 프로그래밍의 저장소와 이름
+  - 변수
+    + GO는 메모리에 값을 저장하는 방식
+    + 메모리의 값을 저장하는 대표적인 이름 : 변수
+    + var로 선언
+      <pre>
+      var a int
+      var f float32 = 11.
+      </pre>
+  - 상수
+    + 한번 저장하면 변경 불가
+    + const 사용하여 선언
+      <pre>
+      const C int = 10
+      const S string = "Hi"
+      </pre>
+    + Go 키워드(예약어) - 교재 P51 참고
 
 ## II. 데이터 타입과 문법
 	# Go 프로그래밍의 데이터 타입
