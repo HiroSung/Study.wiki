@@ -1,6 +1,6 @@
 #### Node.js
 
-- Learning Portal > node.js 강의 검색 하여 'Node.js 기본문법 및 연습' 동영상 강의
+- Learning Portal > node.js 강의 검색 하여 'Node.js 입문 및 문법' 동영상 강의 (https://mylearning.skcc.com/biz/userContent/detail?contentId=CN-008Q&year=2018&depth1=CA-0001&depth2=CA-0001-0002&menuId=HRD-BIZ-M08-01-02 )
 - RTHD : https://nodejs.org/dist/latest-v8.x/docs/api/
 
 - 설치모듈
