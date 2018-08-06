@@ -17,11 +17,13 @@
 - 기본브라우저는 chrome 으로 함.
 - Server가 있으면 삭제하고 다시 생성함. (Project Explorer과 Server View에서 확인)
 - 이클립스 'SpringMVCProject' 선택하고 상단에 'Run'를 수행함. 그러면 서버가 수행되며서 크롬브라우져가 수행됨. 
-  >
+
   > http://loalhost:8080/myapp/
+
   > context는 myapp 이다.
+
   > E > Properties > WebServer Setting > context > Spring PJT명과 동일하게 변경 => 'SpringMVCProject'
-  > 
+
 - S > Tomcat 선택 > 마우스 오른쪽 > Add & Remove 선택하여 기존 것 remove 하고 새로 PJT 선택하여 추가하고 완료함
 - 서버 run > 크롬이 수행되고 Context가 변경된것을 확인함.
 
