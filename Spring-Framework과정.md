@@ -34,15 +34,17 @@
 #### PJT 생성
 - File > New > Projects > Spring - Spring Legacy Project > SpringMVC Project (template 선택) > 'Next' > WebApplication Package 이름 : 사용할 도메인 이름 입력. com.mycompany.myapp 
 - 결정된 JDK, WAS, Servlet Verion 설정해야 함.
-- 
+- 프로젝트 설명
   <pre>
   SpringMVCProject01
-    -- Deployment Descriptor  : /SpringMVCProject01/src/main/webapp/WEB-INF/web.xml 내용
+    -- Deployment Descriptor  : /SpringMVCProject01/src/main/webapp/WEB-INF/web.xml 내용. Servlet 2.5 버젼을 사용함.
     -- Spring Elements : /SpringMVCProject01/src/main/webapp/WEB-INF/spring/root-context.xml, /SpringMVCProject01/src/main/webapp/WEB-INF/spring/appServlet/servlet-context.xml 파일에 대한 내용
     -- Java Resources : /SpringMVCProject01/src 밑에 있는 java(*.java) 파일과 resource(*.properties, *.xml)파일 내용. 하나의 war로 생성시 WEB-INF/classes 폴더에 통합됨  > A
     -- JavaScript Resources
     -- Deployed Resources : /SpringMVCProject01/src/main/webapp 폴더 내용
   </pre>
+
+- PJT선택 후 > 마우스 오른쪽 Export - WAR File 선택하여 파일을 생성하면 아래와 같은 구조로 되어 있음.
   <pre>
   WebApplication (WAR~.war)
       - [common]                                      ┐  URL로 접근 가능
@@ -52,3 +54,10 @@
             - [lib]   
             - web.xml   : DD
   </pre>
+- Servlet 버젼 설정
+  * 어떤 버젼의 Servlet를 사용할지는 [Tomcat](http://tomcat.apache.org/whichversion.html)에서 확인
+  * web.xml 페이지의 상단에서 확인함.
+  * 최신 것으로 변경하고자 하면 설치한 Tomcat 폴더에서 C:\SpringProgramming\apache-tomcat-9.0\webapps\ROOT\WEB-INF\web.xml 파일의 상단정보를 복사하여 변경하면 됨.
+  * PJT선택 > properties > Java compler - 1.8로 변경, PJT선택 > properties > Project Facets : servlet v4.0, JDK 1.8로 변경
+
+
