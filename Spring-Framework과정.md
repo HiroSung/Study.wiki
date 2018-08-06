@@ -27,9 +27,11 @@
 
 - S > Tomcat 선택 > 마우스 오른쪽 > Add & Remove 선택하여 기존 것 remove 하고 새로 PJT 선택하여 추가하고 완료함
 - 서버 run > 크롬이 수행되고 Context가 변경된것을 확인함.
+- Eclipse Marketplace에서 STS, Properties Editor 설치
+- Properties Editor : *.properties 파일은 ascii 파일임. UTF-8로 해야 한글이 깨지지 않고 관리하게 됨.
+
 
 ### Ch01. 개발 환경 구축
-- Properties Editor : *.properties 파일은 ascii 파일임. UTF-8로 해야 한글이 깨지지 않고 관리하게 됨.
 
 #### PJT 생성
 - File > New > Projects > Spring - Spring Legacy Project > SpringMVC Project (template 선택) > 'Next' > WebApplication Package 이름 : 사용할 도메인 이름 입력. com.mycompany.myapp 
@@ -60,4 +62,8 @@
   * 최신 것으로 변경하고자 하면 설치한 Tomcat 폴더에서 C:\SpringProgramming\apache-tomcat-9.0\webapps\ROOT\WEB-INF\web.xml 파일의 상단정보를 복사하여 변경하면 됨.
   * PJT선택 > properties > Java compler - 1.8로 변경, PJT선택 > properties > Project Facets : servlet v4.0, JDK 1.8로 변경
 
+#### Maven
+- 빌드 툴 + 의존적인 LIB 관리
+- C:\Users\Administrator\.m2 폴더에 maven job 파일이 저장됨. C:\Users\Administrator\.m2\repository MAVEN 중앙저장소에 다운로드 받은 파일들이 저장됨.
+- http://search.maven.org/
 
