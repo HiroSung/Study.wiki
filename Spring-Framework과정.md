@@ -16,4 +16,7 @@
 - Oracle 관련 warning은 추후 해결 예정.
 - 기본브라우저는 chrome 으로 함.
 - Server가 있으면 삭제하고 다시 생성함. (Project Explorer과 Server View에서 확인)
-
+- 이클립스 'SpringMVCProject' 선택하고 상단에 'Run'를 수행함. 그러면 서버가 수행되며서 크롬브라우져가 수행됨. 
+  <pre>
+  http://localhost:8080/myapp/
+  </pre>
