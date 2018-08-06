@@ -24,4 +24,4 @@
   </pre>
 - S > Tomcat 선택 > 마우스 오른쪽 > Add & Remove 선택하여 기존 것 remove 하고 새로 PJT 선택하여 추가하고 완료함
 - 서버 run > 크롬이 수행되고 Context가 변경된것을 확인함.
-  ![Run 결과 context 변경](https://drive.google.com/open?id=15crsVJhc0qiNzF1gd4izb5HXrz8QWIRr)
+  ![Run 결과 context 변경](https://drive.google.com/file/d/15crsVJhc0qiNzF1gd4izb5HXrz8QWIRr/view)
