@@ -1,5 +1,6 @@
 한국소프트웨어산업협회. 8/6 ~ 8/10 09~18시. 신용권 강사.
 
+
 ### 준비
 
 #### 파일
@@ -31,6 +32,8 @@
 - Properties Editor : *.properties 파일은 ascii 파일임. UTF-8로 해야 한글이 깨지지 않고 관리하게 됨.
 
 
+***
+
 ### Ch01. 개발 환경 구축
 
 #### PJT 생성
@@ -56,7 +59,7 @@
             - [lib]   
             - web.xml   : DD
   </pre>
-- Servlet 버젼 설정
+- **Servlet 버젼 설정**
   * 어떤 버젼의 Servlet를 사용할지는 [Tomcat](http://tomcat.apache.org/whichversion.html)에서 확인
   * web.xml 페이지의 상단에서 확인함.
   * 최신 것으로 변경하고자 하면 설치한 Tomcat 폴더에서 C:\SpringProgramming\apache-tomcat-9.0\webapps\ROOT\WEB-INF\web.xml 파일의 상단정보를 복사하여 변경하면 됨.
@@ -65,5 +68,118 @@
 #### Maven
 - 빌드 툴 + 의존적인 LIB 관리
 - C:\Users\Administrator\.m2 폴더에 maven job 파일이 저장됨. C:\Users\Administrator\.m2\repository MAVEN 중앙저장소에 다운로드 받은 파일들이 저장됨.
-- http://search.maven.org/
+- **http://search.maven.org/  에서 설치된 Lib 파일을 검색할 수 있음**.
+  * spring-core 로 검색해 보면 Latest 버젼확인할 수 있음.
+- MAVEN 설정파일 pom.xml
+  * 프로젝트 기본설정, 빌드설정, PJT관계설정, 빌드환경
+  * Effective POM의 내용은 수정이 불가하나, 프로젝트별 파일에 복사하여 설정하면 가능함. (재정의)
+  <pre>
+        pom.xml 내용
+
+        <groupId>com.mycompany</groupId>   
+	<artifactId>myapp</artifactId>     : context
+	<name>SpringMVCProject01</name>
+	<packaging>war</packaging>         : 최종적인 산출물 파일
+	<version>1.0.0-BUILD-SNAPSHOT</version> : lib로 만들기 전 다른 PJT에 참조하고자 할때, Version 별로 참조한 PJT에서 다운받을 수 있음.
+
+        <properties>   : 변수 태그 정의  <변수명>변수값</변수명>
+		<java-version>1.6</java-version>
+		<org.springframework-version>3.1.1.RELEASE</org.springframework-version> : spring f/w 버젼 확인
+		<org.aspectj-version>1.6.10</org.aspectj-version> : 
+		<org.slf4j-version>1.6.6</org.slf4j-version>  : log4j 
+                ==> 버전의 내용을 확인해서 아래와 같이 변경함
+		<java-version>1.8</java-version>
+		<org.springframework-version>5.0.8.RELEASE</org.springframework-version>
+		<org.aspectj-version>1.9.1</org.aspectj-version>
+		<org.slf4j-version>1.7.25</org.slf4j-version>
+
+        </properties>
+        <dependencies>  : 의존성 lib 정의. [Dependencies], [Dependency Hierarchy] 에서 확인 가능함.
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>${org.springframework-version}</version>
+			<exclusions>   : 제외해라.  commons-logging 을 사용하지 않고 log4j를 사용하겠다는 것임.
+				<!-- Exclude Commons Logging in favor of SLF4j -->
+				<exclusion>
+					<groupId>commons-logging</groupId>
+					<artifactId>commons-logging</artifactId>
+				 </exclusion>
+			</exclusions>
+			<scope>runtime</scope>  : 해당 파일을 언제까지 사용할것인가 정의. runtime이면 최종 산출물까지 적용함.
+		</dependency>
+
+		<!-- Servlet -->
+		<dependency>     : Servlet 버젼. artifactId가 변경됨.
+			<groupId>javax.servlet</groupId>
+			<artifactId>javax.servlet-api</artifactId>   : http://search.maven.org에서  'javax.servlet-api'로 검색 (이름이 변경됨)
+			<version>4.0.1</version>
+			<scope>provided</scope>  : 개발하는 동안만 추가
+		</dependency>
+		<dependency>          : JSP 버젼. artifactId가 변경됨.
+			<groupId>javax.servlet.jsp</groupId>
+			<artifactId>javax.servlet.jsp-api</artifactId>
+			<version>2.1</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>   : JSTL 버젼
+			<groupId>javax.servlet</groupId>
+			<artifactId>jstl</artifactId>
+			<version>1.2</version>
+		</dependency>
+
+		<!-- Test -->  : 단위테스트
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.7</version>
+			<scope>test</scope>  : 테스트 까지는 추가.사용되고, 최종산출물에서는 제외됨.
+		</dependency>        
+
+        </dependencies>
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-eclipse-plugin</artifactId>
+                <version>2.9</version>
+                <configuration>
+                    <additionalProjectnatures>
+                        <projectnature>org.springframework.ide.eclipse.core.springnature</projectnature>
+                    </additionalProjectnatures>
+                    <additionalBuildcommands>
+                        <buildcommand>org.springframework.ide.eclipse.core.springbuilder</buildcommand>
+                    </additionalBuildcommands>
+                    <downloadSources>true</downloadSources>
+                    <downloadJavadocs>true</downloadJavadocs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>2.5.1</version>
+                <configuration>
+                    <source>1.6</source>
+                    <target>1.6</target>
+                    <compilerArgument>-Xlint:all</compilerArgument>
+                    <showWarnings>true</showWarnings>
+                    <showDeprecation>true</showDeprecation>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>1.2.1</version>
+                <configuration>
+                    <mainClass>org.test.int1.Main</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+  </pre>
+
+- Spring F/W : https://spring.io/projects/spring-framework#learn
+  * 최근 버젼 및 doc 확인
+- JUnit 테스트는 위해서 Spring 5.0은 JUnit  4.1 이상 사용해야 함.   
+- javax.servlet, javax.servlet.jsp 버전 및 scope 값 확인
+- build > plugin > maven-compiler-plugin  version의 java 버젼 확인
 
