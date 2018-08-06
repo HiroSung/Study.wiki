@@ -1,14 +1,16 @@
 한국소프트웨어산업협회. 8/6 ~ 8/10 09~18시. 신용권 강사.
 
+# Day1 
 
-### 준비
+## 준비
 
-#### 파일
+### 파일
+
 - SpringProgramming.zip 파일을 c:\SpringProgramming 폴더를 만들어 압축을 풀어준다.
 - apache,tomcat, eclipse, jdk1.8, sqldeveloper 프로그램이 존재함.
 - 복사하여 소스를 작성하지 말고 직접 코딩하여 실습 참여 요청.
 
-#### 이클립스 수행
+### 이클립스 수행
 
 - Window > Show View > Problems 선택하여 오류사항 확인
 - Maven이 설정되어 있으면  PJT 선택 후, 마우스 오른쪽 > Maven > Update Project 선택하여 다시 update 하면 됨
@@ -34,9 +36,9 @@
 
 ***
 
-### Ch01. 개발 환경 구축
+## Ch01. 개발 환경 구축
 
-#### PJT 생성
+### PJT 생성
 - File > New > Projects > Spring - Spring Legacy Project > SpringMVC Project (template 선택) > 'Next' > WebApplication Package 이름 : 사용할 도메인 이름 입력. com.mycompany.myapp 
 - 결정된 JDK, WAS, Servlet Verion 설정해야 함.
 - 프로젝트 설명
@@ -65,7 +67,7 @@
   * 최신 것으로 변경하고자 하면 설치한 Tomcat 폴더에서 C:\SpringProgramming\apache-tomcat-9.0\webapps\ROOT\WEB-INF\web.xml 파일의 상단정보를 복사하여 변경하면 됨.
   * PJT선택 > properties > Java compler - 1.8로 변경, PJT선택 > properties > Project Facets : servlet v4.0, JDK 1.8로 변경
 
-#### Maven
+### Maven
 - 빌드 툴 + 의존적인 LIB 관리
 - C:\Users\Administrator\.m2 폴더에 maven job 파일이 저장됨. C:\Users\Administrator\.m2\repository MAVEN 중앙저장소에 다운로드 받은 파일들이 저장됨.
 - **http://search.maven.org/  에서 설치된 Lib 파일을 검색할 수 있음**.
@@ -73,15 +75,18 @@
 - MAVEN 설정파일 pom.xml
   * 프로젝트 기본설정, 빌드설정, PJT관계설정, 빌드환경
   * Effective POM의 내용은 수정이 불가하나, 프로젝트별 파일에 복사하여 설정하면 가능함. (재정의)
+
+  ` pom.xml 내용` <br>
+  `    <groupId>com.mycompany</groupId>   `<br>
+  `    <artifactId>myapp</artifactId>     : context`<br>
+
   <pre>
         pom.xml 내용
-
         <groupId>com.mycompany</groupId>   
 	<artifactId>myapp</artifactId>     : context
 	<name>SpringMVCProject01</name>
 	<packaging>war</packaging>         : 최종적인 산출물 파일
 	<version>1.0.0-BUILD-SNAPSHOT</version> : lib로 만들기 전 다른 PJT에 참조하고자 할때, Version 별로 참조한 PJT에서 다운받을 수 있음.
-
         <properties>   : 변수 태그 정의  <변수명>변수값</변수명>
 		<java-version>1.6</java-version>
 		<org.springframework-version>3.1.1.RELEASE</org.springframework-version> : spring f/w 버젼 확인
@@ -174,7 +179,6 @@
             </plugin>
         </plugins>
     </build>
-
   </pre>
 
 - Spring F/W : https://spring.io/projects/spring-framework#learn
@@ -183,3 +187,4 @@
 - javax.servlet, javax.servlet.jsp 버전 및 scope 값 확인
 - build > plugin > maven-compiler-plugin  version의 java 버젼 확인
 
+## 
