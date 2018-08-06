@@ -3,3 +3,14 @@
 <준비>
 - SpringProgramming.zip 파일을 c:\SpringProgramming 폴더를 만들어 압축을 풀어준다.
 - apache,tomcat, eclipse, jdk1.8, sqldeveloper 프로그램이 존재함.
+- 복사하여 소스를 작성하지 말고 직접 코딩하여 실습 참여 요청.
+
+<이클립스 수행>
+- Window > Show View > Problems 선택하여 오류사항 확인
+- Maven이 설정되어 있으면  PJT 선택 후, 마우스 오른쪽 > Maven > Update Project 선택하여 다시 update 하면 됨
+- 그래도 안되면, C:\SpringProgramming\add_repo_lib\add.bat 파일을 수행함.
+<pre>
+# Maven 관련 jar 파일을 설치함
+../apache-maven-3.5/bin/mvn install:install-file -Dfile=ojdbc6.jar -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0.1.0 -Dpackaging=jar
+</pre>   
+
