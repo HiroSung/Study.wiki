@@ -9,8 +9,11 @@
 - Window > Show View > Problems 선택하여 오류사항 확인
 - Maven이 설정되어 있으면  PJT 선택 후, 마우스 오른쪽 > Maven > Update Project 선택하여 다시 update 하면 됨
 - 그래도 안되면, C:\SpringProgramming\add_repo_lib\add.bat 파일을 수행함.
-<pre>
-# Maven 관련 jar 파일을 설치함
-../apache-maven-3.5/bin/mvn install:install-file -Dfile=ojdbc6.jar -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0.1.0 -Dpackaging=jar
-</pre>   
+  <pre>
+  # Maven 관련 jar 파일을 설치함
+  ../apache-maven-3.5/bin/mvn install:install-file -Dfile=ojdbc6.jar -DgroupId=com.oracle -DartifactId=ojdbc6 -Dversion=11.2.0.1.0 -Dpackaging=jar
+  </pre>   
+- Oracle 관련 warning은 추후 해결 예정.
+- 기본브라우저는 chrome 으로 함.
+- Server가 있으면 삭제하고 다시 생성함. (Project Explorer과 Server View에서 확인)
 
