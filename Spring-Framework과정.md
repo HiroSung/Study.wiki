@@ -203,7 +203,7 @@
 
 ## MVC
 1. DispacherServlet이 처음으로 요청을 받아들이므로 web.xml에서 해당 설정을 해주어야 함.
- - web.xml의 servlet과 servlet-mapping 설정 확인
+  - web.xml의 servlet과 servlet-mapping 설정 확인
 
 	<!-- Processes application requests -->
 	<servlet>
