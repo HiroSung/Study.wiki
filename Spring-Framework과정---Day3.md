@@ -30,7 +30,7 @@
 	}
 - 주입대상이 되는 것들은 @Component 로 하면 됨. (VO는 Component가 아님)
 - @Autowired는 필드주입과 Setter 주입이 가능함.
-  
+- 필드주입 > Setter주입 > 생성자 주입 형태로 많이 활용 함.   
 
 
 
