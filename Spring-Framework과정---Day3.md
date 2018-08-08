@@ -32,5 +32,15 @@
 - @Autowired는 필드주입과 Setter 주입이 가능함.
 - 필드주입 > Setter주입 > 생성자 주입 형태로 많이 활용 함.   
 
+## Ch11. 데이터베이스 연동
+- DI의 연장선으로 있음.
+- Datasource를 WAS것을 이용하지 않고, Application을 사용하는 경우도 있음.
+- Application 마다 ConnectionPool보다는 WAS에서 정의의 공유하는 방식을 추천함.
+- ㅓ
 
 
+## MAVEN
+- mvnrepository.com 에서도 확인 가능
+
+
+Q] Service 객체의 존재의이유?
