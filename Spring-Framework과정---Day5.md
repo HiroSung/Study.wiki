@@ -61,7 +61,15 @@
   + 외부자원에 영향을 받지 않도록 해야 하므로, WAS 설정으로 테스트 하면 안되고, Application 가지고 있는 connection pool을 사용해야 함
 - 단위테스트와 관련 어노테이션
   + @RunWith, @ContextConfiguration, @WebAppConfiguration, @Transactional, @Rollback(true)
+- 테스트 방법
+  + /src/test/java에 동일하게 package를 만들고, BaseTest.java 파일을 만들고, dao 폴더에 BaseTest를 상속받은 테스트 클래스를 만듬
+  + Project Explorer 에서 파일의 테스트 하고자 하는 method 선택 > 마우스 오른쪽 > Run as > JUnit Test 수행
+- MAVEN도 TEST가 있음.
+  + build 까지 테스트 함
 
+## Ch15. 웹소켓
+- HTML5는 양방향 통신이 되며, flash에서 사용했던 기능을 websocket으로 구현가능함
+-   
 
   
 
