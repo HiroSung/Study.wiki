@@ -69,15 +69,50 @@
 
 ## Ch15. 웹소켓
 - HTML5는 양방향 통신이 되며, flash에서 사용했던 기능을 websocket으로 구현가능함
--   
+- echo예제
+  + WebSocketSession  : 연결객체. 하나가 연결되는 것이아니라 여러개라면 handler로 관리하는 객체를 만들어야 함.
+  + handleTextMessage : 비동기 method. 
+@Component
+public class EchoHandler extends TextWebSocketHandler {
+	private static final Logger logger = LoggerFactory.getLogger(EchoHandler.class);
 
+	@Override
+	public void afterConnectionEstablished(WebSocketSession session) throws Exception {
+		logger.info(session.getId() + " 연결 됨");
+	}
+	
+	@Override
+	protected void handleTextMessage(WebSocketSession session, TextMessage message) throws Exception {
+		logger.info(session.getId() + "로 부터 [" + message.getPayload() + "] 받음");
+		session.sendMessage(new TextMessage("echo: " + message.getPayload()));
+	}
+	
+	@Override
+	public void afterConnectionClosed(WebSocketSession session, CloseStatus status) throws Exception {
+		logger.info(session.getId() + " 연결 끊김");
+	}
+}
+- HTML5에서 websocket 태그는?
+  + ws 프로토콜
+  + websocket/echo : endpoint URL로. 
+
+ <script type="text/javascript">
+	    	var ws = null;
+	    	function connect() {
+	 			ws = new WebSocket("ws://" + window.location.host + "/myapp/websocket/echo");
+- Chat websocket : echo와 다른것은 세션을 관리한다는 것임. 
+@Component
+public class ChatHandler extends TextWebSocketHandler {
+	private static final Logger logger = LoggerFactory.getLogger(ChatHandler.class);
+	private List<WebSocketSession> list = new ArrayList<WebSocketSession>();
+	
+	@Override
+	public void afterConnectionEstablished(WebSocketSession session) 
+			throws Exception {
+		logger.info("afterConnectionEstablished");
+		list.add(session);
+	}
+
+## 마무리
+- spring doc : https://docs.spring.io/spring/docs/5.0.8.RELEASE/javadoc-api/
   
-
-
-  
-
-
-## TO-DO
-
-* Trans관련 AOP 모듈은 10일 진행
-* sql exception 처리 방법은?
