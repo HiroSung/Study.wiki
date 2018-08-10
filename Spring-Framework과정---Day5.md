@@ -22,9 +22,54 @@
 		    <artifactId>aspectjweaver</artifactId>
 		    <version>1.9.1</version>
 		</dependency>
+- AOP순서를 정의하는 방법
+  + 하나의 Method에서 2개의 컷이 정의되어 있다면, 가까운 정의부터 수행하고, 넓은 범위의 정의가 수행됨
+  + 포인트컷을 파일별로 작성해서 아래와 같이 @Order 로 정의하면됨
+    <pre>
+     @Component
+     @Aspect
+     @Order(2)
+     public class Ch13Aspect2 {
+    </pre>
+  + Eclipse의 Editor에 돌아가는화살표 모양이 있으면 AOP aspect가 정의되어 있다는 것임.
+- Spring Transaction
+  + AOP를 사용함.
+  + 선언적 방법과 프로그램밍에 의한 방법 모두 지원
+    * 선언적인 방법은 AOP 를 이용
+    * 프로그래밍방법은 spring transaction manager에 의한 코딩
+    * **RuntimeException이 발생시 자동 Rollback 됨. (try-catch로 하면 안됨)**
+  + root-context.xml 에 정의
+	<bean id="transactionManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+		<property name="dataSource" ref="dataSource"/>
+	</bean>
+	<tx:annotation-driven transaction-manager="transactionManager"/>
+    * tx:jta-transaction-manager : 분산Tran 시 사용
+- Spring Exception Handling
+  + AOP에서 최종적으로 Controller에서 예외처리함
+  + 그래서, @ControllerAdvice 를 사용함
+- *.jsp
+  + jsp 페이지 상단에 <%@ page isErrorPage="true" %>  정의하면 exception 처리 내용을 받을 수 있음.
+  + 404 error는 WAS에서 처리 하는 것이므로, web.xml에서 정의햐야 함.
 
+## Ch14. 단위 테스트
+- 전체를 이루는 각각의 작은 단위 요소들이 의도대로 정확히 동작하는지 테스트 하는 것
+![UnitTest](https://drive.google.com/open?id=1Id4LmGNdTHn3We94W6c_0Boi1F0kdiaO)
+- JUnit 사용
+  + spring 5이상은 junit 4이상이여야 한다.
+  + 주입받아 사용 가능
+  + spring test 모듈을 의존도 설정해야 함.
+  + 외부자원에 영향을 받지 않도록 해야 하므로, WAS 설정으로 테스트 하면 안되고, Application 가지고 있는 connection pool을 사용해야 함
+- 단위테스트와 관련 어노테이션
+  + @RunWith, @ContextConfiguration, @WebAppConfiguration, @Transactional, @Rollback(true)
+
+
+  
+
+
+  
 
 
 ## TO-DO
 
 * Trans관련 AOP 모듈은 10일 진행
+* sql exception 처리 방법은?
