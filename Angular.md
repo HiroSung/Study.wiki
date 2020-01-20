@@ -1,3 +1,5 @@
+Angular SPA (Single Page Application)
+
 # 개요
 1. front-end
  - Angular, React, Vue.js  3파전.
@@ -27,7 +29,7 @@ Angular 5.x (6.x)... 현재는 8.x : Components, Router, Service (Dependency Inj
 # 사전지식
 - 웹의 발전. 2010년도 웹표준이 만들어진 시점.
 - 웹표준. W3C. HTML5/CSS3/EcmaScript5
-- Web Components : https://d2.naver.com/helloworld/188655, https://www.webcomponents.org/. 미래의 웹 환경을 바꿀것이라 예상. devide and concom. 화면을 분리하여 적용한다. (예. <div>... 단위로 개발)
+- Web Components : https://d2.naver.com/helloworld/188655, https://www.webcomponents.org/. 미래의 웹 환경을 바꿀것이라 예상. devide and concom. 화면을 분리하여 적용한다. (예. div 단위로 개발)
 - Angular에는 web components 개념이 적용되어 있음. 
 - 웹 컴포넌트 : 웹 페이지를 특정 뷰 단위로 분리 가능하게 해 줌.  Custom Elements, HTML Imports, Template, Shadow DOM 
 - ECMA 스크립트에 대하여. (European Computer Manufacturers Association) 97년도에 중재를 시작함. ES5 완성. ES6 기능추가. 
@@ -39,13 +41,60 @@ Angular 5.x (6.x)... 현재는 8.x : Components, Router, Service (Dependency Inj
 
 # javascript 소개
 - javascript는 변수의 type을 알면 됨. 
-''' javascript
-var a = 3;
-'''
+- 데이터는 object 단위로 전달됨.
+
+``` javascript
+// 변수의 3가지 Type
+// 1. 숫자
+var my_number = 3;
+var my_number2 = 3.14;
+console.log( typeof my_number);
+console.log( typeof my_number2);
+
+// 2. 스트링 타입
+var my_string = 'Hello World';
+
+console.log( my_string);
+console.log( my_string.replace('World', 'EXO'));
+
+// 3. Object 타입
+// 3.1 Object 타입 세 가지
+// 3.1.1 배열 array - 데이터를 다루기 위함.
+var my_arry = [1, 2, 3, 4, 5];
+
+// 3.1.2 함수
+var my_function = function ( a, b) { // 함수 표현식 - 선언전 사용 불가. 명확하여 선호함.
+    return a + b;
+};
+
+// function 없애고 =>  적고 body 작성 : ES6 에서 나온것. 람다식 문법
+var my_function3 = (a, b) => {
+    return a + b;
+};
+
+function my_function2 (a, b) { // 함수 선언식 - 선언전에 사용가능. hoisting 가능.
+    return a + b;
+}
+
+console.log( my_function( 1, 2));
+
+// 3.1.3 Object 객체
+var my_object = { // {} 중괄호 사용
+    title: '오늘은 교육중',
+    author: 'DO',
+    likes: 100,
+    tags: ['javascript', 'angular', 'education'],
+    replys: [
+        { author: 'Lee', content: '너는 왜'},
+        { author: 'Gowang', content: '너나 잘 하세요'}
+    ] 
+}; 
+```
+
 
 
 # 참고
-1. 웹 프론트엔드 기술스택 선택 : https://ingeec.tistory.com/107
+1. [웹 프론트엔드 기술스택 선택] (https://ingeec.tistory.com/107)
 
 
 
