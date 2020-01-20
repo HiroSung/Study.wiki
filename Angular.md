@@ -142,16 +142,18 @@ const my_func = function(a: number, b: number): number {
 > routing - NO
 > CSS - SCSS
 > // 관련된 파일들이 생성됨.
-> vscode에서 오픈폴더 - 만든 폴더 선택
+```
+ vscode에서 오픈폴더 - 만든 폴더 선택
     - node_modules : library
     - root : 설정파일
     - e2e : test 관련 파일
     - src : 개발과 관련된 파일
+```
 
 ## 개발환경 (웹 서버가 필요한)
 - 개발환경 구성하기 위한 웹서버 구성.
 > ng serve --open
-```
+``` typescript
 D:\hello-angular>ng serve
 10% building 3/3 modules 0 activei ｢wds｣: Project is running at http://localhost:4200/webpack-dev-server/
 i ｢wds｣: webpack output is served from /
@@ -188,7 +190,7 @@ i ｢wdm｣: Compiled successfully.
 ### ng generate
 - 컴포넌트 추가 생성하기
 > ng generate component 이름
-```
+``` typescript
 D:\hello-angular>ng g c header
 CREATE src/app/header/header.component.html (21 bytes)
 CREATE src/app/header/header.component.spec.ts (628 bytes)
@@ -197,7 +199,7 @@ CREATE src/app/header/header.component.scss (0 bytes)
 UPDATE src/app/app.module.ts (396 bytes)
 ```
 - header.component.ts 파일이 중요함.  데이터가 위치하게 되는 파일. 클래스로 만들어지고 컴포넌트 이름을 카멜형태로 만들어짐.
-```
+``` typescript
 import { Component, OnInit } from '@angular/core';
 
 @Component({
@@ -213,9 +215,9 @@ export class **HeaderComponent **implements OnInit {
   }
 
 }
-```
+``` 
 - app.component.html 안에
-> <app-header></app-header>  추가
+> <pre> <app-header></app-header>  추가</pre>
 - 이런 식으로 ... 진행합니다. 쉽다!
 - *.html 파일만 보더라도 어떠한 내용으로 구성되어 있는지 가독성이 있음.
 
