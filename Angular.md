@@ -92,14 +92,15 @@ var my_object = { // {} 중괄호 사용
 }; 
 ```
 ## EM6
-    - let, const 추가됨.
-        - const 처음 정의된 값을 변경할 수 없음
-        - 재할당이 필요한 변수는 let으로 정의.
+- let, const 추가됨.
+    - const 처음 정의된 값을 변경할 수 없음
+    - 재할당이 필요한 변수는 let으로 정의.
+
 ## TypeScript
-    - Type을 가지고 있는 스크립트임.
+- Type을 가지고 있는 스크립트임.
     - number, string, boolean, array, function, object
-    - **변수명: 타입명 = value**
-    - **const 함수명 = function(변수:타입): 리턴타입 { ...  };**
+- **변수명: 타입명 = value**
+- **const 함수명 = function(변수:타입): 리턴타입 { ...  };**
 ``` typescript
 // 데이터타입
 // number, string, boolean, array, function, object
