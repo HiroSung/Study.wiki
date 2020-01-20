@@ -39,8 +39,9 @@ Angular SPA (Single Page Application)
 # 개발환경
 - vscode, nodejs 설치
 
-# javascript 소개
-- javascript는 변수의 type을 알면 됨. 
+# Javascript / ES6 / TypeScript
+## Javascript
+- javascript는 변수의 type을 알면 됨. (숫자, 문자, 배열, 함수, object)
 - 데이터는 object 단위로 전달됨.
 
 ``` javascript
@@ -90,6 +91,137 @@ var my_object = { // {} 중괄호 사용
     ] 
 }; 
 ```
+## EM6
+    - let, const 추가됨.
+        - const 처음 정의된 값을 변경할 수 없음
+        - 재할당이 필요한 변수는 let으로 정의.
+## TypeScript
+    - Type을 가지고 있는 스크립트임.
+    - number, string, boolean, array, function, object
+    - **변수명: 타입명 = value**
+    - **const 함수명 = function(변수:타입): 리턴타입 { ...  };**
+``` typescript
+// 데이터타입
+// number, string, boolean, array, function, object
+// - 변수명: 타입명
+
+const my_number_ts: number = 3;
+
+const my_string_ts: string = 'hello world';
+
+const my_array_ts: Array<number> = [1, 2, 3, 4];
+const my_array2_ts: Array<number> = [1, 2, 3, 'kim'];  // -> error
+
+const my_object_ts: Object = {
+    title: 'hello',
+    author: 'kim'
+}
+
+const my_object2_ts: any = {
+    title: 'hello',
+    author: 'kim'
+} 
+
+const my_func = function(a: number, b: number): number {
+    return a + b;
+};
+```
+- 코딩의 차이
+    - 변수명을 이해할 수 있는 명칭으로 정의함. my_func_list... etc
+    - stackoverfllow 많이 참조하였으면 함. 
+
+# [Angular CLI](https://cli.angular.io/)
+- 배포환경과 개발환경이 상이해지고 있음. 
+- 스캐폴딩 툴 : webpack 과 같은 툴로 통합되고 있음.
+## angular CLI 설치 : 설치되는 CLI 버젼을 체크해야 함. 
+- 설치
+> npm install -g @angular/cli
+- cli project 생성 (현재 디렉토리)
+> ng new hello-angular 
+> routing - NO
+> CSS - SCSS
+> // 관련된 파일들이 생성됨.
+> vscode에서 오픈폴더 - 만든 폴더 선택
+    - node_modules : library
+    - root : 설정파일
+    - e2e : test 관련 파일
+    - src : 개발과 관련된 파일
+
+## 개발환경 (웹 서버가 필요한)
+- 개발환경 구성하기 위한 웹서버 구성.
+> ng serve --open
+'''
+D:\hello-angular>ng serve
+10% building 3/3 modules 0 activei ｢wds｣: Project is running at http://localhost:4200/webpack-dev-server/
+i ｢wds｣: webpack output is served from /
+i ｢wds｣: 404s will fallback to //index.html
+
+chunk {main} main.js, main.js.map (main) 47.8 kB [initial] [rendered]
+chunk {polyfills} polyfills.js, polyfills.js.map (polyfills) 264 kB [initial] [rendered]
+chunk {runtime} runtime.js, runtime.js.map (runtime) 6.15 kB [entry] [rendered]
+chunk {styles} styles.js, styles.js.map (styles) 10 kB [initial] [rendered]
+chunk {vendor} vendor.js, vendor.js.map (vendor) 3.81 MB [initial] [rendered]
+Date: 2020-01-20T05:56:17.394Z - Hash: 3a64ed6363a44f91c693 - Time: 5445ms
+** Angular Live Development Server is listening on **localhost:4200**, open your browser on http://localhost:4200/ **
+i ｢wdm｣: Compiled successfully.
+'''
+- chrome에서 http://localhost:4200 호출하면 페이지 조회됨.
+- 소스를 수정하면 바로바로 반영됨.
+- 배포는 별도로 있음.
+
+## 컴포넌트
+- 세부적으로 구성하는 것이 좋음.
+- sample은 app 하나의 component 를 구성한것임. 컴포넌트 하나가 하나의 디렉토리이다 -- 그러면 중복되는 폴더가 많아지는데요?
+- 컴포넌트(화면)는 계층적이다. 
+        - 그래서 상단/메뉴/컨텐츠/바틈 으로 구성하더라도 root 의 컴포넌트가 필요하다. 
+        - root/ top/left/content/footer. 그래서 5개의 컴포넌트가 최소 필요. 로긴은 top에 속한 컴포넌트.
+        - 구성하기 나름.
+- app/app.components. (아래의 3개의 파일이 하나의 set이 됨)
+    - .html
+    - .scss
+    - .ts
+- app/app.module.ts : 하나의 application과 관련된 모듈. 여러개의 모듈로 만들면 raise loading 을 구성할 수 있음.
+- 대부분 소문자로 만듬.
+- **컴포넌트명.components.* 로 생성됨.**
+
+### ng generate
+- 컴포넌트 추가 생성하기
+> ng generate component 이름
+'''
+D:\hello-angular>ng g c header
+CREATE src/app/header/header.component.html (21 bytes)
+CREATE src/app/header/header.component.spec.ts (628 bytes)
+CREATE src/app/header/header.component.ts (270 bytes)
+CREATE src/app/header/header.component.scss (0 bytes)
+UPDATE src/app/app.module.ts (396 bytes)
+'''
+- header.component.ts 파일이 중요함.  데이터가 위치하게 되는 파일. 클래스로 만들어지고 컴포넌트 이름을 카멜형태로 만들어짐.
+'''
+import { Component, OnInit } from '@angular/core';
+
+@Component({
+  selector: **'app-header'**,  ==> **태그의 이름임**
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.scss']
+})
+export class **HeaderComponent **implements OnInit {
+
+  constructor() { }
+
+  ngOnInit() {
+  }
+
+}
+'''
+- app.component.html 안에
+> <app-header></app-header>  추가
+- 이런 식으로 ... 진행합니다. 쉽다!
+- *.html 파일만 보더라도 어떠한 내용으로 구성되어 있는지 가독성이 있음.
+
+### demo
+- Front-end 개발은 종합적인 예술임.
+- 만들어진 화면을 angular로 바꾸는 작업을 하고자 함. 
+- bootstrap : 디자인 적인 관점의 컴포넌트
 
 
 
