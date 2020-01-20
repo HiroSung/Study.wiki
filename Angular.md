@@ -39,26 +39,9 @@ Angular 5.x (6.x)... 현재는 8.x : Components, Router, Service (Dependency Inj
 
 # javascript 소개
 - javascript는 변수의 type을 알면 됨. 
-`
-// 변수의 3가지 Type
-// 1. 숫자
-var my_number = 3;
-var my_number2 = 3.14;
-console.log( typeof my_number);
-console.log( typeof my_number2);
-
-// 2. 스트링 타입
-var my_string = 'Hello World';
-
-console.log( my_string);
-console.log( my_string.replace('World', 'EXO'));
-
-// 3. Object 타입
-// 3.1 배열 array - 데이터를 다루기 위함.
-var my_arry = [1, 2, 3, 4, 5];
-
-`
-
+''' javascript
+var a = 3;
+'''
 
 
 # 참고
