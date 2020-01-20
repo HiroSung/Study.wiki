@@ -130,9 +130,10 @@ const my_func = function(a: number, b: number): number {
     - 변수명을 이해할 수 있는 명칭으로 정의함. my_func_list... etc
     - stackoverfllow 많이 참조하였으면 함. 
 
-# [Angular CLI](https://cli.angular.io/)
+# Angular CLI (https://cli.angular.io/)
 - 배포환경과 개발환경이 상이해지고 있음. 
 - 스캐폴딩 툴 : webpack 과 같은 툴로 통합되고 있음.
+
 ## angular CLI 설치 : 설치되는 CLI 버젼을 체크해야 함. 
 - 설치
 > npm install -g @angular/cli
@@ -150,7 +151,7 @@ const my_func = function(a: number, b: number): number {
 ## 개발환경 (웹 서버가 필요한)
 - 개발환경 구성하기 위한 웹서버 구성.
 > ng serve --open
-'''
+```
 D:\hello-angular>ng serve
 10% building 3/3 modules 0 activei ｢wds｣: Project is running at http://localhost:4200/webpack-dev-server/
 i ｢wds｣: webpack output is served from /
@@ -164,7 +165,7 @@ chunk {vendor} vendor.js, vendor.js.map (vendor) 3.81 MB [initial] [rendered]
 Date: 2020-01-20T05:56:17.394Z - Hash: 3a64ed6363a44f91c693 - Time: 5445ms
 ** Angular Live Development Server is listening on **localhost:4200**, open your browser on http://localhost:4200/ **
 i ｢wdm｣: Compiled successfully.
-'''
+```
 - chrome에서 http://localhost:4200 호출하면 페이지 조회됨.
 - 소스를 수정하면 바로바로 반영됨.
 - 배포는 별도로 있음.
@@ -187,16 +188,16 @@ i ｢wdm｣: Compiled successfully.
 ### ng generate
 - 컴포넌트 추가 생성하기
 > ng generate component 이름
-'''
+```
 D:\hello-angular>ng g c header
 CREATE src/app/header/header.component.html (21 bytes)
 CREATE src/app/header/header.component.spec.ts (628 bytes)
 CREATE src/app/header/header.component.ts (270 bytes)
 CREATE src/app/header/header.component.scss (0 bytes)
 UPDATE src/app/app.module.ts (396 bytes)
-'''
+```
 - header.component.ts 파일이 중요함.  데이터가 위치하게 되는 파일. 클래스로 만들어지고 컴포넌트 이름을 카멜형태로 만들어짐.
-'''
+```
 import { Component, OnInit } from '@angular/core';
 
 @Component({
@@ -212,7 +213,7 @@ export class **HeaderComponent **implements OnInit {
   }
 
 }
-'''
+```
 - app.component.html 안에
 > <app-header></app-header>  추가
 - 이런 식으로 ... 진행합니다. 쉽다!
