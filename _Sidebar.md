@@ -1,4 +1,4 @@
-[Angular2](https://github.com/HiroSung/Study/wiki/Angular2)
+[Angular](https://github.com/HiroSung/Study/wiki/Angular)
 
 [Spring F/W](https://github.com/HiroSung/Study/wiki/Spring-Framework과정)
  [#Day1](https://github.com/HiroSung/Study/wiki/Spring-Framework과정)
