@@ -377,12 +377,14 @@ export class AppComponent {
 ### 4. 양방향 바인딩 (p.231)
 - 데이터가 바뀌어도 화면이 바뀌고 화면이 바뀌어도 데이터가 바뀌는 것.
 - FormsModule를 module.ts 파일에 추가해야 함.
-> import { FormsModule } from '@angular/forms';
-> @NgModule({
->   imports: [
->     FormsModule 
->   ],
-> })
+```app.module.ts
+import { FormsModule } from '@angular/forms';
+@NgModule({
+  imports: [
+    FormsModule 
+  ],
+})
+```
 ```html
 <input type='text' [(ngModel)]='initInputString'>
 <span>{{initInputString}}</span>
@@ -393,8 +395,38 @@ export class AppComponent {
 }
 ```
 - input text에 값을 입력하면 span 안의 {{initInputString}} 값도 함께 변경됨.
+- 반복해서 보여지는 데이터
+    - ngFor
+    - ngIf
 
 ## 컴포넌트간 상태공유
+### 룰
+- 부모가 자식에게만 공유할 수 있음.
+- 할아버지가 자식에게 주려면, 할아버지 - 아버지 - 자식 에게 전달해야 함.
+- 자식은 부모에게만 전달할 수 있음.
+- Service 처리함
+### 부모가 자식에게
+- 부모가 자식을 호출하는 html에 [자식이 받을 변수명]='부모 컴포넌트에 정의된 넘길 값' 
+```html
+<app-content [colors]='objFavoriteColors'></app-content>
+```
+- 자식의 components.ts 파일에 정의함
+```typescript
+export class ContentComponent implements OnInit {
+  @Input()
+  colors:any = {}
+}
+```
+
+### 자식 데이터를 부모에게 (p.267)
+
+### Stateful 컴포넌트와 Stateless 컴포넌트
+#### Stateful 컴포넌트
+- 데이터를 가지고 있는 컴포넌트
+- 그때 그때 다르다
+
+#### Stateless 컴포넌트
+- 데이터를 가지고 있지 않는 컴포넌트
 
 
 
@@ -403,6 +435,7 @@ export class AppComponent {
 2. [Angular 저자 - 이웅모. 포이에마웹] (https://poiemaweb.com)
 3. Angular F/B 동호회 - 리쿠루팅.
 4. 사내포탈에서 사용할 수 있을지는 고민해야 함. **Angular는 SPA 모듈이다.**
+5. StackBlitz
 
 
 
