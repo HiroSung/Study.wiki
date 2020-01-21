@@ -336,12 +336,73 @@ platformBrowserDynamic().bootstrapModule(AppModule)
 - app.module.ts
     - App에서 사용하는 콤포넌트 로딩 및 정의
 
+# 컴포넌트
+> > 컴포넌트는 화면이다. 
+- typescript는 데이터를 가지고 있으며, view페이지에서 {{ }} 형태는 데이터가 바인딩 되어 있는 것임.
+- 컴포넌트가 데이터를 주고 받는 방법.
+- 데이터바인딩을 템플릿팅이라 함.
+
+## 바인딩
+- {{expression}}
+- [property]="expression"
+- (event)="handler"
+- [(ngModel)]="property"
+
+### 1. 인터폴레이션
+### 2. 프로퍼티 바인딩
+```html
+<img [src]="imgSrc">
+```
+```typescript
+export class AppComponent {
+  imgSrc = '/assets/IU.jpg'
+}  
+```
+### 3. 이벤트 바인딩
+```html
+<a (click)='btnSiginClicked()'>Sign In</a>
+```
+```typescript
+export class AppComponent {
+  title = '환영합니다.'
+  name = '어밴저스'
+  age = 30
+  myString = `Hello! ${this.name}.`
+
+  btnSiginClicked() {
+    this.myString = '아이유';
+  }
+}
+```
+### 4. 양방향 바인딩 (p.231)
+- 데이터가 바뀌어도 화면이 바뀌고 화면이 바뀌어도 데이터가 바뀌는 것.
+- FormsModule를 module.ts 파일에 추가해야 함.
+> import { FormsModule } from '@angular/forms';
+> @NgModule({
+>   imports: [
+>     FormsModule 
+>   ],
+> })
+```html
+<input type='text' [(ngModel)]='initInputString'>
+<span>{{initInputString}}</span>
+```
+```typescript
+export class AppComponent {
+  initInputString = '이름을 입력하세요.'
+}
+```
+- input text에 값을 입력하면 span 안의 {{initInputString}} 값도 함께 변경됨.
+
+## 컴포넌트간 상태공유
+
 
 
 # 참고
 1. [웹 프론트엔드 기술스택 선택] (https://ingeec.tistory.com/107)
 2. [Angular 저자 - 이웅모. 포이에마웹] (https://poiemaweb.com)
 3. Angular F/B 동호회 - 리쿠루팅.
+4. 사내포탈에서 사용할 수 있을지는 고민해야 함. **Angular는 SPA 모듈이다.**
 
 
 
