@@ -672,6 +672,7 @@ curl "https://openapi.naver.com/v1/search/news.xml?query=%EC%A3%BC%EC%8B%9D&disp
 
 ## 라우팅 
 - Angular2 - 4(출발) - 5 - 6(쓸만함) - 8(안정화)
+- '#' 이후의 URI 는 Client side script 이다
 
 
 
