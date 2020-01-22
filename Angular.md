@@ -428,6 +428,145 @@ export class ContentComponent implements OnInit {
 #### Stateless 컴포넌트
 - 데이터를 가지고 있지 않는 컴포넌트
 
+# 디렉티브 (지시자)
+- 재사용 컴포넌트. 애트리뷰트를 custom하게 만들어서 재사용 가능함.
+## 디렉티브 종류
+- 어트립뷰트 디렉티브
+- 구조 디렉티브 : ngFor, ngIf 를 통해서 DOM 레이아웃 변경
+- 컴포넌트 디렉티브
+```cmd
+D:\js-demo\MyStore>ng g directive textBlue
+CREATE src/app/text-blue.directive.spec.ts (233 bytes)
+CREATE src/app/text-blue.directive.ts (145 bytes)
+UPDATE src/app/app.module.ts (897 bytes)
+```
+- 아래와 같은 text-blue.directive.ts 파일 생성되고, app.module.ts 에 자동 추가됨.
+```typescript
+import { Directive, ElementRef } from '@angular/core';
+
+@Directive({
+  selector: '[textBlue]'
+})
+export class TextBlueDirective {
+
+  // 글자색을 파랑으로 변경
+  constructor(el: ElementRef) { 
+    el.nativeElement.style.color = 'blue';
+  }
+}
+```
+- 템플릿에 아래와 같이 추가하면 조회시 파랑글이 조회됨
+```html
+<p textBlue>textBlue directive</p>
+```
+
+# 파이프
+> 데이터 자체를 변경하는 것은 부수 효과가 있으므로 화면에 **표시하는 형식만 변경**하고 싶을 때 사용하는 것이 파이프 이다.
+
+## 빌트인 파이프
+- Angular Pipe API List (https://angular.io/api#api-list)
+
+## 체이닝 파이프
+- 여러 개의 파이프를 조합하여 결과를 출력하는 것을 '체이닝 파이프' 라함.
+
+## 커스텀 파이프
+
+# 생명주기와 훅 메소드
+## 생명주기
+- 컴포넌트와 디렉티브는 생명주기를 가지며, 생명주기 이름 앞에 ng가 붙은 생명주기 훅 메소드를 제공한다.
+- [라이프싸이클 함수 실행 순서](https://angular.kr/guide/lifecycle-hooks#%EB%9D%BC%EC%9D%B4%ED%94%84%EC%8B%B8%EC%9D%B4%ED%81%B4-%ED%95%A8%EC%88%98-%EC%8B%A4%ED%96%89-%EC%88%9C%EC%84%9C)
+- 자바스크립트는 On* : 이벤트와 관련된 콜백 함수인 경우가 대부분임
+
+## 훅 메소드
+- 인터페이스의 형태로 제공됨.
+- cf) mutable & immutable ([설명](https://webnautes.tistory.com/1181))
+
+# 서비스
+- 컴포넌트는 화면을 구성하는 뷰를 생성하고 관리하는 것이 주된 역할.
+- 컴포넌트의 주요 관심사 이외의 부가적인 기능은 코드 중복되고 재사용성이 낮아지고 복잡도는 올라감.
+- 애플리케이션 전역의 관심사를 분리 하는 것이 필요. ==> 기능을 서비스로 분리 구성
+
+## 의존성 주입
+- DI : 의존관계가 소스코드 내부가 아닌 외부의 설정에서 정의되게 하는 디자인 패턴 중의 하나.
+- 찾아볼까? [google : dependency injection](https://www.google.com/search?biw=1308&bih=936&ei=w6knXue5N7zVmAWJtrngAg&q=dependency+injection&oq=depen&gs_l=psy-ab.3.0.0i67j0i131j0i67j0i131j0l6.271842.274203..275656...1.1..0.120.750.2j6......0....1..gws-wiz.....0..0i71j0i10j0i131i67.pB_95eYThBI)
+- 서비스 생성
+    - article.service.ts 파일이 생성.
+```typescript
+import { Injectable } from '@angular/core';
+
+**@Injectable**({
+  providedIn: 'root'
+})
+export class ArticleService{
+  getArticles():Array<any> {
+    return  [
+        {title: 'Angular', content: 'Angular Study', author: 'lee', likes: 30},
+        {title: 'Google', content: 'Google Cloud', author: 'gee', likes: 40},
+        {title: 'Vue.js', content: 'Vue.js Study', author: 'yu', likes: 50},
+        {title: 'Mom', content: 'Mom Study', author: 'lee', likes: 60},
+        {title: 'Java8', content: 'java ramda Study', author: 'jee', likes: 70}
+      ]  
+  }
+}
+```
+```typescript
+export class AppComponent implements OnInit {
+  // 생성자 역할은 서비스 초기화
+  constructor( private articleService: ArticleService) {
+  }
+}
+```
+```html
+<h1>책 목록</h1>
+
+<ul>
+  <li *ngFor='let article of objArticles'>
+    {{article.title}} by {{article.author}}
+  </li>
+
+</ul>
+```
+- 서브시 파일에 providedIn: 'root' 라는 정의는 angular6부터 생성됨.
+    - 이전에는 app.module.ts 파일의 NgModule.providers 라는 부분에 정의해서 사용함.
+    - 누락이 발생하여 서비스에 정의함.
+    - root? 컴포넌트의 root. 화면의 root를 의미함.
+    - 특정 컴포넌트로 제약할 수 있음.
+
+## 인젝터 트리
+## 프로바이더
+
+## 서비스 중재자 패턴
+- 서비스를 컴포넌트 간 데이터 중재자로 사용하면 일정한 형식의 자료를 사용하여 컴포넌트 간의 상태 공유 가능.
+
+# 리액티브 프로그래밍과 RxJS (p.400)
+- **Reactive** 프로그래밍 ... 예를 들어 설명하면...
+    - 이터레이터 패턴 : 데이터 준비와 사용의 과정을 분리함. 데이터를 사용하는 과정에서 pull 하는 방법으로 사용.
+    - 옵저버 패턴 : 데이터를 사용할때 push 하여 사용.
+    - 옵저버 패턴을 계승한것임.
+    - 데이터 전송시 끝났다라는 메시지도 함께 전송함. 
+    - 데이터를 전송하는 파트가 중심이 되어서 처리해야 함.
+    - Rx (Reactive Extention) : [ReactiveX](http://reactivex.io) 
+        - reactive 프로그램의 표준.
+    - reactive-streams.org
+        - java 9, spring 5
+    - 데이터를 마블다이어그램 으로 시간의 흐름으로 처리한다. ([마블 다이어그램을 통해 이 연산자들에 대해 설명](http://reactivex.io/documentation/ko/single.html))
+- reactive 방식으로 개발해야 함.
+    - 생산자와 소비자로 분리
+    - 데이터는 push 방식 (emit 방출한다)
+    - 데이터 생산자 data emit 는 것을 provider or observer 
+    - 데이터 소비자 consumer
+- RxJS
+    - observable / observer 
+- **subscriber**    
+
+## Cold Observer / Hot Observer
+- 대부분이 Cold Observer
+
+## **오퍼레이터** (p.413)
+- 옵저버블을 생성, 변환, 필터링, 에러처리의 기능을 하는 함수. 
+- 받을때 가공하면서 데이터를 받을 수 있음.
+- subscribe 메소드에 도달하기 전까지 체이닝을 통해 데이터를 전달할 수 있음.
+- 
 
 
 # 참고
@@ -436,6 +575,7 @@ export class ContentComponent implements OnInit {
 3. Angular F/B 동호회 - 리쿠루팅.
 4. 사내포탈에서 사용할 수 있을지는 고민해야 함. **Angular는 SPA 모듈이다.**
 5. StackBlitz
+6. TypeScript. - "vue.js typescript", "angular typescript"
 
 
 
