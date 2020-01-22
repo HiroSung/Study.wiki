@@ -662,6 +662,13 @@ curl "https://openapi.naver.com/v1/search/news.xml?query=%EC%A3%BC%EC%8B%9D&disp
 ### HttpHeaders
 
 # 폼
+- DOM을 직접 handling 하도록 하였음.
+
+## 템플릿 기반 폼
+- 폼에 직접 컨트롤
+
+## 리액티브 기반 폰
+- FormBuilder를 생성자에 주입함.
 
 # 라우팅과 네비게이션
 - angular가 제일 잘되어 있음
@@ -685,14 +692,10 @@ curl "https://openapi.naver.com/v1/search/news.xml?query=%EC%A3%BC%EC%8B%9D&disp
 4. 사내포탈에서 사용할 수 있을지는 고민해야 함. **Angular는 SPA 모듈이다.**
 5. StackBlitz
 6. TypeScript. - "vue.js typescript", "angular typescript"
-
-
-
-
-
+7. Angular.kr 의 따라하기를 모두 해보기를 권장.
 
 
 ----
-HuCloud 김순곤 강사. 1/20~22. 한국정보기술원.
+HuCloud 김순곤 강사. 1/20~22. 한국정보기술원. 
 
 
