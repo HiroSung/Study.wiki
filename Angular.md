@@ -566,7 +566,113 @@ export class AppComponent implements OnInit {
 - 옵저버블을 생성, 변환, 필터링, 에러처리의 기능을 하는 함수. 
 - 받을때 가공하면서 데이터를 받을 수 있음.
 - subscribe 메소드에 도달하기 전까지 체이닝을 통해 데이터를 전달할 수 있음.
-- 
+
+# HTTP통신
+- [HttpClient](https://angular.kr/guide/http) 
+    - 웹표준은 fetch이지만 angular는 HttpClient 이다.
+- Angular4.3 이후에 추가됨.
+- 서비스형태. 주입받아 사용함.
+
+## HttpClientModule
+- 서비스 페이지에 아래 내용 추가
+```typescript 
+export class ArticleService{
+
+  constructor( private http: HttpClient) {}
+
+  fetchDataTest() {
+    const html = this.http.get('http://www.google.com');
+  }
+...  
+```
+- http 사용 방식
+    - 동기식 : const html = this.http.get('http://www.google.com');
+    - 비동기식 : 요청하고 응답하고 코드가 오는 동안 기다리지 않음. subscribe(콜백함수) . 
+```typescript
+  fetchDataTest() {
+    this.http.get('https://api.github.com/')
+      .subscribe(function(response) { // 응답이 오면 콜백되는 함수
+        console.log(response);
+      });
+  }
+```
+```
+// 사용할때
+this.articleService.fetchDataTest();
+```
+        - 주소 : endpoint
+        - 데이터 응답 스펙
+- Back-end는 endpoint와 data spec 을 정의하면됨.
+    - endpoint는 API 주소
+    - API 설명서가 필요하며 Front End는 Mock 서버를 통해서 테스트 할 수 있음.
+    - 이런식의 Arch.를 SOA 라고도 함.
+```typescript
+export class ArticleService{
+
+  constructor( private http: HttpClient) {}
+
+  fetchDataTest():Observable<any> {
+    return this.http.get('https://api.github.com/users/HiroSung');
+    
+  }
+...
+```   
+```
+// 사용할때
+this.articleService.fetchDataTest()
+    .subscribe(function(response) { // 응답이 오면 콜백되는 함수
+      console.log(response);
+    });
+``` 
+- 또 다른 사용법
+```
+   this.articleService.fetchDataTest()
+      .subscribe( res =>  { // 응답이 오면 콜백되는 함수
+        console.log(res);
+        this.gitInfo = res;
+      });
+```
+- Restful API 서비스
+    - 서비스의 Format을 어떻게 가져갈 것인지 필요
+    - API 요청 매뉴얼
+        - [네이버 Developer](https://developers.naver.com/docs/search/news/)
+            - 네이버키 : clientID - 7Nfau_qhtlKWt9Duksod, Client Secret - S77xhQWZUl
+            - -H: header에 설정할 정보
+    - [NewsAPI](https://newsapi.org). API Key : 98180e15767742d79e166b95166dd7b6
+```
+curl "https://openapi.naver.com/v1/search/news.xml?query=%EC%A3%BC%EC%8B%9D&display=10&start=1&sort=sim" \
+    -H "X-Naver-Client-Id: {애플리케이션 등록 시 발급받은 client id 값}" \
+    -H "X-Naver-Client-Secret: {애플리케이션 등록 시 발급받은 client secret 값}" -v
+```        
+        - 공공데이터포털 : https://www.data.go.kr/
+        - 마블 : https://developer.marvel.com/docs#!/
+
+### HttpParams
+- URI : 파라미터가지 포함된 정보
+```typescript
+  getNews():Observable<any> {
+    const params = new HttpParams()
+      .set('country', 'kr')
+      .set('apiKey', '98180e15767742d79e166b95166dd7b6')
+    return this.http.get('https://newsapi.org/v2/top-headlines', {params});
+
+  }
+```
+
+### HttpHeaders
+
+# 폼
+
+# 라우팅과 네비게이션
+- angular가 제일 잘되어 있음
+- URL의 주소를 변경해 주는것.
+- SPA 에서 라우팅을 사용함.
+- 초기 로딩 속도가 중요함.
+- SEO 문제 : index는  데이터가 없기 때문에 검색엔진에서 검색이 안됨.
+
+## 라우팅 
+- Angular2 - 4(출발) - 5 - 6(쓸만함) - 8(안정화)
+
 
 
 # 참고
