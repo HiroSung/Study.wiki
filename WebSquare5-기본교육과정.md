@@ -165,6 +165,17 @@
   - tablelayout, grid에서 적용 가능.
   - property - adaptive:layout, adaptiveThreshold:700 으로 선택하는데 700사이즈인 경우 4열에서 2열로 변경함.
 
+## 실습
+- 브라우저 조회화면에서 ctrl + 마우스우클릭 : 디버기 가능한 메뉴가 조회됨.
+- DataCollection 
+  - ㅁusedata 해야 등록된 데이터를 사용해서 하고자 함.
+
+# 데이터 객체와 Submission (p91)
+- 통신하기 위한 정의
+- Error Handler . Submit-error
+  - Error Handler 공통적인 Error처리를위해서.
+- Custom Handler . Submit-done
+  - 공통처리
 
 
 
