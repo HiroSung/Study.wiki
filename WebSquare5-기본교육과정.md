@@ -222,6 +222,21 @@
     - checkbox에 값을 담으려면 datalist 에 설정해야 함.
       - dc_userInfoList에 CHK 컬럼을 추가함.
       - checkbox는 CRUD에 영향을 주어서는 안되므로, chk로 만든 것은 dc에서 CHK 선택 후 property 에서 ignoreStatus=true로 설정하면 영향을 받지 않음.
+  - 초기화
+```
+	scwin.btnInit_onclick = function(e) {
+		dc_userInfoList.removeAll();
+		dc_userInfoList.setJSON([]); // 빈 데이터를 지워라. 속도가 더 빠름.
+	};
+```
+  - 변경사항 저장
+```
+        scwin.trigger1_onclick = function(e) {
+		var modObj = dc_userInfoList.getModifiedJSON()
+		console.table(modObj);
+	};
+```
+    - sub_save 라는 submission을 만들어서 변경된 Action type에 따라서 달리 호출하여 저장할 수 있음.
 
 
 
