@@ -177,13 +177,59 @@
 - Custom Handler . Submit-done
   - 공통처리
 
+# 실습2
+- $p. : WS5에서 제공하는 util성 수행함수.
+- com.setCommonCode 을 공통으로 사용하는 JS를 정의해두고 ws에서는 가져다 사용함.
+  DataCollection 동적으로 생성하도록 공통script 작성하도록 함 . ==> WRM교육 받으면 좋음.- 
+- DataGridView
+  - row는 property - dataList에서 datacollection을 매핑하면 됨.
+  - col은 property - id 에서 노출하고자 하는 데이터의 컬럼값을 설정함
+  - Grid항목에 성별의 코드를 값에 맞추고자 함. - 컬럼선택 - property : inputType - selectbox 를 선택함.
+    - inputtype은 여러가지가 있음.
+  - autoFit : 그리드의 크기를 지정함. lastColum / allColumn (autoFieMinWidth 최소 사이즈를 지정하는 것이 좋음) / 
+  - rownumVisible : 번호 넣기
+  - sortable : true / 컬럼을 선택하고 설정. ctrl 클릭하고 여러게 설정 하면 됨.
+  - sortEvent : onclick/더블클릭
+  - useFilter : 헤더에 필터 적용
+    - grid선택하고 ture로 하면 코드로 적용된 필터 적용
+  - fixedcolumn :컬럼 고정
+  - displayFormat 
+    - 주민번호 표현시 조건에 맞게 출력하고 싶은 경우.
+  - column의 viewtype 을 icon으로 해주면 수정가능한 타입으로 노출됨
+  - 그리드의 셀을 선택하였을때 큭정 컬럼의 값을 노출하는 등의 처리
+```
+	scwin.gridView1_oncellclick = function(row,col) {
+		
+		var _colId = gridView1.getColumnID(col);
+		var _rowObj = dc_userInfoList.getRowJSON(row);
+		
+		if ( _colId == "EMP_NM") {
+			alert("이메일 주소는 : " + dc_userInfoList.getCellData( row, "EMAIL") );
+			console.log( _rowObj.EMP_NM + "의 정보" + _rowObj.EMAIL);
+		}
+		
+	};
+```
+  - 입력
+```
+	scwin.btnInsert_onclick = function(e) {
+		dc_userInfoList.insertRow();
+		var _row_idx = gridView1.getFocusedRowIndex();
+		dc_userInfoList.insertRow(_row_idx); // 현재 선택한 로우의 에 입력
+	};
+```
+  - Grid의 짝궁은 datalist이다.
+    - checkbox에 값을 담으려면 datalist 에 설정해야 함.
+      - dc_userInfoList에 CHK 컬럼을 추가함.
+      - checkbox는 CRUD에 영향을 주어서는 안되므로, chk로 만든 것은 dc에서 CHK 선택 후 property 에서 ignoreStatus=true로 설정하면 영향을 받지 않음.
+
 
 
 질문.
 - 부모에서 자식의 data를 사용할 수 있는지? (aliasmap)
 - iFrame과 wFrame의 차이
 - property - alwaysDraw는 언제적용된 속성인지?
-      
+- 심화      
 
 
 
