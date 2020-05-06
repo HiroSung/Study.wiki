@@ -39,12 +39,52 @@
 2. Spring Boot CLI
 
 ## 1.3 실습 : 첫 번째 엔드 포인트
-    - SOA
-    - XML, SOAP <> RESTful
-    - End Point 
-    - 
+    - SOA : 서비스들을 조합하여 웹서비스형태로 사용함.
+    - Web Service : 서비스 지향적 분산 컴퓨팅 기술의 일종으로 SOAP, WSDL, UDDI 등의 형태로 구성됨.
+    - RESTful Web Service 
+    - End Point : 서비스를 이용할 수 있는 주소.  http URI 로 되어 있음.
+
+### 1.3.1 End Point 란?
+- 서비스를 이용할 수 있는 주소
+- 오픈 API 주소
+- API는 머신이, 웹사이트는 사람이 사용하는 것임.
 
 # 2. REST와 Resource 이해
+## 2.1 툴
+    - RestFul API 테스트 툴 : PostMan
+## 2.2 웹 서비스
+- 두 엔드포인트간 메시지 전달 방식
+- IoT의 증가로 API 필요성 증가
+- Use Cases : 과금 가능
+
+## 2.3 REST 특징
+- Client-Server 기반
+- HTTP 전송규약 사용
+    - https://developer.mozilla.org/ko/docs/Web/HTTP/Status
+- **Stateless**
+    - 그전에는 statefull (상태가 있도록) 하게 개발하였음. 그래서 Cache를 사용할 수 없음.
+    - REST는 Cache를 사용할 수 있음.
+- **Cacheable**
+    - 그래서, 성능이 빨라질 수 있음.
+    - 단점은 매번 세션을 체크 해야 하므로 서버 성능 요구됨.
+- Layered System
+    - proxy를 사용함.
+    - 여러개의 모듈이 인점한 서비스 간에만 통신을 하도록 함.
+- **Representation **of Resouces
+    - URI 와 리소스가 매핑되됨
+- 구현의 자유
+    - 다양한 방식으로 구현될 수 있는 아키텍처 스타일
+
+## 2.4 HTTP
+### 2.4.1 컨텐트 타입
+### 2.4.2 Http Methods
+- GET / POST / HEAD / TRACE ...
+### 2.4.3 Status Code
+- 성공 : 2**
+- 에러 : 4** (Client), 5**(Server)
+- 리다이렉트 : 3**
+
+
 
 # 3. RESTful API 디자인 가이드
 
