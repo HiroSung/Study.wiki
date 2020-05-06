@@ -20,8 +20,7 @@
 - 메이븐은 빌드 툴
 - 개발 환경
 > JDK 설치 : https://www.oracle.com/java/technologies/javase/jdk12-archive-downloads.html
-
-> Intelij 설치 : https://www.jetbrains.com/ko-kr
+> _Intelij 설치 : https://www.jetbrains.com/ko-kr_
 
 ## 1.2 Spring Boot
 ### 1.2.1 차세대 스프링 프레임워크
@@ -57,7 +56,7 @@
 - IoT의 증가로 API 필요성 증가
 - Use Cases : 과금 가능
 
-## 2.3 REST 특징
+## 2.3 REST 원리 및 원칙(제약조건)
 - Client-Server 기반
 - HTTP 전송규약 사용
     - https://developer.mozilla.org/ko/docs/Web/HTTP/Status
@@ -84,6 +83,27 @@
 - 에러 : 4** (Client), 5**(Server)
 - 리다이렉트 : 3**
 
+### 2.4.4 URI
+- 파라미터가지 포함된 정보
+- EndPoint라고 하면 URI를 말함.
+
+### 2.4.5 데이터는 왕
+- 소프트웨어는 대체되어도 수년간 쌓인 데이터는 대체할 수 없음
+    - SOAP : 동작과 프로세싱에 집중
+    - REST : 데이터에 집중
+- 서버가 보내준 데이터는 Resource가 아니라 Representation(표현) 이다.
+
+## 2.5 REST API 사례
+
+## 2.6 Uniform Interface
+1. 
+2. 
+3. Self-Descriptive message & API
+    - REST는 Stateless 하기 때문에 클라이언트-서버간 충분한 설명적인 메시지가 필요 : http method, http state code, http hedder
+4. HATEOAS (헤이터스)
+    - RESTful API 최고 레벨
+    - 하나의 URL에 여러개의 수행이 가능하도록 사용하기 위한 서비스
+    - 클라이언트가 서버에 요청시 서버는 요청에 의존되는 URI를 Response에 포함시켜 반환한다. 
 
 
 # 3. RESTful API 디자인 가이드
