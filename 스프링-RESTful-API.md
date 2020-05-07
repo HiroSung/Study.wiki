@@ -148,9 +148,66 @@
     - 서버는 406 Not Acceptable 전송
 
 ## 4.2 URI 템플리트
+- @PathVariable
+- @RequestParam
+- ...
+
+## 4.3 Pagination , 페이징 처리
+1. 옵셋기반
+    - 페이지 넘버와 개수를 기반으로 함
+2. 시간기반
+    - 특정 시간을 기반으로 함
+    - 주로 시계열 데이터에서 사용 가능
+3. 커서기반
+    - 데이터 접근 커서를 기반
+    > GET slack.com/api/users.list?limit=2&tocken=xoxp-1234-5678-0922
+
+## 4.4 Unicode
+- 다국적 문자 세트를 지원하는 엔코딩 표준
+
+# 5. REST에서 CRUD 구현 : URI 설계
+
+## 5.1 UserController 생성 /users
+- GET | POST | PUT | DELETE
+- POST / PUT은 body 수행 가능
+- 설계
+    - 전체보기 : GET /users
+    - 상세보기 : GET /users/{userId}
+    - 회원가입 : POST /users
+    - 상세수정 : PUT /users/{userId}
+    - 회원삭제 : DELETE /users/{userId}
+
+## 5.2 DTO 디자인 패턴
+- 데이터를 각 서버/클라이언트 간 전달하기 위한 목적으로 만든 객체
+    - java.io.Serializable 인터페이스 구현 - 객체 직렬화 지원
+    - Immutable 객체로 만듬 - Setter 포함하지 않음.
+- src > main > java > kr.re.kitri.hello > domain  아래에 명사로 대부분 정의함
+
+## 5.3 JSON
+- Client로 전송될때 객체로 전송되게 됨.
+- JSON (JavaScript Object Notation)은 경량의 DATA-교환 형식 이다.
+
+# 6. REST 서비스 디자인 패턴
+- 6.1 API Versioning
+- 6.2 Uniform contract
+- 6.3 Entity Endpoint
+- 6.4 Endpoint redirection
+- 6.5 응답코드와 REST 패턴 
+
+## 6.1 API Versioning
+## 6.2 Uniform contract
+## 6.3 Entity Endpoint
+## 6.4 Endpoint redirection
+## 6.5 응답코드와 REST 패턴 
+
+# 7. 보안과 추적
+
+# 8. 로깅과 예외처리
 
 
-KITRI / 2020.05.06~08
-Spring RESTful API Service 개발
-김순곤 / soongon@hucloud.co.kr
+# 교육정보
+- 교육명 : Spring RESTful API Service 개발
+- 강의SRC: https://github.com/soongon/restapp
+- 장소/기간 : KITRI / 2020.05.06~08
+- 강사 : 김순곤 / soongon@hucloud.co.kr
 
