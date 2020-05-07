@@ -63,11 +63,15 @@
 - **Stateless**
     - 그전에는 statefull (상태가 있도록) 하게 개발하였음. 그래서 Cache를 사용할 수 없음.
     - REST는 Cache를 사용할 수 있음.
+    - 세션정보와 같은 context를 저장할 필요가 없음.
+    - 클라이언트는 자신을 구분하기 위해 서버에게 충분한 정보를 전달해야 함. (API Key 또는 Token)
 - **Cacheable**
-    - 그래서, 성능이 빨라질 수 있음.
+    - 입력이 같으면 출력이 같다고 보장하기에 HTTP 프로토콜의 Caching 기능을 적용할 수 있음
+    - 구현은 Last-Modified 나 E-Tag 사용.
+    - 성능 향상 가져옴.
     - 단점은 매번 세션을 체크 해야 하므로 서버 성능 요구됨.
 - Layered System
-    - proxy를 사용함.
+    - 시스템 스캐일링을 위해서 Gateway, Proxy Server, Firewall 과 같은 또 다른 Layer들을 수용함.
     - 여러개의 모듈이 인점한 서비스 간에만 통신을 하도록 함.
 - **Representation **of Resouces
     - URI 와 리소스가 매핑되됨
@@ -92,12 +96,18 @@
     - SOAP : 동작과 프로세싱에 집중
     - REST : 데이터에 집중
 - 서버가 보내준 데이터는 Resource가 아니라 Representation(표현) 이다.
+- RESTFul 기반 웹 서비스 : HTTP 기반으로 데이터를 처리 하는 서비스
+- SOAT vs REST
+    - SOAP : 많은 어플리케이션에게 부담
 
-## 2.5 REST API 사례
+## 2.5 REST ?
+- 2000년 HTTP프로토콜저자 Roy Fiolding 박사가 소개
 
 ## 2.6 Uniform Interface
-1. 
-2. 
+1. Resource-Based
+    - URI는 명사 형태로 정의
+2. Representation으로 리소스 처리
+    - Content Negotiation
 3. Self-Descriptive message & API
     - REST는 Stateless 하기 때문에 클라이언트-서버간 충분한 설명적인 메시지가 필요 : http method, http state code, http hedder
 4. HATEOAS (헤이터스)
@@ -105,8 +115,18 @@
     - 하나의 URL에 여러개의 수행이 가능하도록 사용하기 위한 서비스
     - 클라이언트가 서버에 요청시 서버는 요청에 의존되는 URI를 Response에 포함시켜 반환한다. 
 
+# 3. Layered Architecture
+- 프리젠테이션 영역
+    - Controller
+- 비지니스 영역
+    - 기능. 트랜잭션 수행
+- 데이터 영역
+    - Persistence(영구저장) Layer
 
-# 3. RESTful API 디자인 가이드
+# 4. RESTful API 패턴
+## 4.1 REST 요청/응답 패턴
+- URI(EndPoint)로 Client에서 Header정보를 넣고 요청.
+- 서버에서 Spring에서 자동으로 생성해줌.
 
 
 
