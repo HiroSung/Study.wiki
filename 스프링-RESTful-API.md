@@ -3,26 +3,27 @@
 ## 1.1 Spring & Spring Boot
 
 ### 1.1.1 스프링 프레임워크
-#### 정의 
-- java 엔터프라이즈 개발을 편하게 해주는 오픈소스 경량급 애플리케이션 프레임워크.
-#### 특징
-1. 컨테이너 역할
-    - Spring 컨테이너는 java lifecycle 관리.
-2. DI 지원
-    - 설정 파일이나 어노테이션을 통해서 객체 간의 의존관계를 설정할 수 있도록 하고 있음.
-3. AOP 지원
-4. POJO 지원
-5. 트랜잭션 처리를 위한 일관된 방법을 지원
-    - JDBC, JTA
-6. 영속성과 관련된 다양한 API 지원
+- 정의 
+    - java 엔터프라이즈 개발을 편하게 해주는 오픈소스 경량급 애플리케이션 프레임워크.
+- 특징
+    1. 컨테이너 역할
+        - Spring 컨테이너는 java lifecycle 관리.
+    2. DI 지원
+        - 설정 파일이나 어노테이션을 통해서 객체 간의 의존관계를 설정할 수 있도록 하고 있음.
+    3. AOP 지원
+    4. POJO 지원
+    5. 트랜잭션 처리를 위한 일관된 방법을 지원
+        - JDBC, JTA
+    6. 영속성과 관련된 다양한 API 지원
 
 ### 1.1.2 스프링과 메이븐
 - 메이븐은 빌드 툴
 - 개발 환경
-> JDK 설치 : https://www.oracle.com/java/technologies/javase/jdk12-archive-downloads.html
-> _Intelij 설치 : https://www.jetbrains.com/ko-kr_
+    > JDK 설치 : https://www.oracle.com/java/technologies/javase/jdk12-archive-downloads.html
+    > _Intelij 설치 : https://www.jetbrains.com/ko-kr_
 
 ## 1.2 Spring Boot
+
 ### 1.2.1 차세대 스프링 프레임워크
     - 스프링 기반 production-ready 어플리케이션 개발
     - Convention over Configuration : 내가 필요한 부분만 설정하여 사용하겠다. 설정을 미리 함.
@@ -124,12 +125,29 @@
     - Persistence(영구저장) Layer
 
 # 4. RESTful API 패턴
+
 ## 4.1 REST 요청/응답 패턴
 - URI(EndPoint)로 Client에서 Header정보를 넣고 요청.
 - 서버에서 Spring에서 자동으로 생성해줌.
 
+## 4.2 Content negotiation
 
+### 4.2.1 다른 방식 두가지
+1. 리소스 URI의 확장자를 사용하는 방식
+    ` https://xxx.api.com/v1/students/course.xml `
+2. 파라미터를 활용하는 방식
+    ` https://xxx.api.com/v1/students/course?format=xml `
 
+### 4.2.2 기타
+- 클라이언트 우선순위 : Accept: , ...;q=0.9, */*;0=0.8
+- 압축 지원 
+    - Request : Accept-Encoding: gzip
+    - Response : Content-Encoding : gzip Vary: Accept-Encoding
+- 협상 실패시
+    - Accept: application/json, */*;q=0.0 (JSON이외는 처리 않겠다)
+    - 서버는 406 Not Acceptable 전송
+
+## 4.2 URI 템플리트
 
 
 KITRI / 2020.05.06~08
