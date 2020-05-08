@@ -247,14 +247,19 @@
     @ResponseStatus(403) 
 ```
 
-# 7. 보안과 추적
+# 7. 보안과 추적성
+## 7.1 로깅과 예외처리
+### 7.1.1 REST API 로깅
+
+
 
 # 8. 로깅과 예외처리
 
 
 # 교육정보
 - 교육명 : Spring RESTful API Service 개발
-- 강의SRC: https://github.com/soongon/restapp
+- 강의SRC: https://github.com/soongon/restapp\
+- 교재안 : https://github.com/HiroSung/Study/blob/master/RestfulAPI/EDU_Spring%20Restful%20API%20Service.pdf
 - 장소/기간 : KITRI / 2020.05.06~08
 - 강사 : 김순곤 / soongon@hucloud.co.kr
 
