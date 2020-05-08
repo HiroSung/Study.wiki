@@ -195,10 +195,57 @@
 - 6.5 응답코드와 REST 패턴 
 
 ## 6.1 API Versioning
+### 6.1.1 버전 넘버
+- Major.Minor(V1.1) 또는 Major 만 사용 (v1)
+- 시멘틱 버져닝은 MAJOR.MINOR.PATCH 같은 3자리 형식으로 사용
+
+### 6.1.2 세가지 방식
+- URI경로에 버전정보 포함
+    > http://api.foo.com/coffees/1234
+    > http://api.foo.com/v2/coffees/1234
+- 요청쿼리 파라미터에 버전정보 파함
+    > http://api.foo.com/coffees/1234?version=v2
+- 헤더에 포함
+    > Accept: application/vnd.git.hub.v3+json
+    - Accept 헤더 사용 (content-negotiation)
+    - x-resource-version 같은 커스텀 헤더도 가능
+
 ## 6.2 Uniform contract
+- 일관된 주소 경로
+- API 서비스는 계혹해서 수정, 발전, 버그픽스, 보안패치 등 변화함.
+- REST 원칙 상 엔드포인트는 HTTP verbs 만 사용해야 함.
+    - GET / POST / PUT / PATCH / DELETE
+    - PATCH : 기존것과 구분을 두기 위해서 사용
+
 ## 6.3 Entity Endpoint
+- 엔티티 : 관계형에서는 테이블
+
 ## 6.4 Endpoint redirection
+- HTTP Status가 301이면 Location 을 찾아서 이동해라는 것임.  웹브라우저는 구현되어 동작되고 있음
+- 엔드포인트 변경 시 클라이언트에게 통보 하는 방법
+- HATEOAS 구현 사용
+
 ## 6.5 응답코드와 REST 패턴 
+### 6.5.1 표준응답코드
+- 200번대 : 응답성공
+    - 비동기 : broker 와 같은 중간 체크자가 있어야 함. Queue와 같은 역할. (RabbitMQ, Kafka)
+    - 동기 : thread로 처리 하지만, thread가 여러개로 해서 multi-thread 방식으로 구성 가능.
+    - 향후는 대부분 비동기 처리로 구성이 될것임.
+    - 202 Accepted : 비동기 작업에서 사용됨, 아직 동작이 완료되지 않았음. Location헤더를 반환해야 하며, 요청을 모니터링 할 수 있음.           
+- 300번대 : 리다이렉션
+- 400번대 : 클라이언트 요청 에러
+    - 401 Unauthorized : 인증이 되지 않아 응답이 거부됨
+    - 404 Not Found: 요청한 리소스가 잘못. 인가 문제
+    - 406 Not Acceptable : Accept 헤더에 대한 응답이 없을때
+    - 415 Unsuported Media Type
+- 500번대 : 서버 에러
+### 6.5.2 사례
+- 네이버 : https://developers.naver.com/docs/search/movie/
+- 마블 : 
+### 6.5.3 오류코드
+``` java
+    @ResponseStatus(403) 
+```
 
 # 7. 보안과 추적
 
