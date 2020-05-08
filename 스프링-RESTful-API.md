@@ -248,18 +248,116 @@
 ```
 
 # 7. 보안과 추적성
-## 7.1 로깅과 예외처리
-### 7.1.1 REST API 로깅
+## 7.1  REST API 로깅
+- 복잡한 분산 어플리케이션은 에러가 발생할 포인트로 다양
+- 분산된 어플리케이션으로 부터 로그를 모으고 분석 필요 예) [Splunk](http://www.splunk.com)
+- Servlet Filter 를 이용한 로깅
+``` java
+@WebFilter Filter(filterName = "LoggingFilter", urlPatterns = {"/*"})
+public class LoggingFilter implements Filter {
+    
+    static final Logger logger = Logger.getLogger(LoggingFilter.class);
 
+    @Override
+    public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse,
+                         FilterChain filterChain) throws IOException, ServletException {
+        HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
+        logger.info("request" + httpServletRequest.getPathInfo().toString());
+        filterChain.doFilter(servletRequest, servletResponse);
+    }
+}
+```
+    - Servlet 처리 전에 Filter가 체크함. 
+    - Filter는 Layering 처리 할 수 있음.
+    - Spring의 Filter는 Interceptor 이다.
+    - Filter vs Interceptor
+    - Spring Security도 Filter이다.
 
+## 7.2 Spring boot logging System
+- Logback 기본으로 설정되어 있음. 성능이 좋음.
+- 로깅레벨 : TRACE / DEBUG / INFO / WARN / ERROR
+- Logger 사용
+   - org.slf4j 의 Logger 를 사용하면 표준 I/F로 로깅처리 할 수 있음.
+``` java
+package com.example.restapp;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+!// other imports
+@RestController
+public class HomeController {
+	private static final Logger logger =
+			LoggerFactory.getLogger(HomeController.class);
+	@GetMapping(“/“)
+	public Map<String, Object> test() {
+		Map<String, Object> map = new HashMap!<>();
+		map.put("result", "Aloha");
+		logger.trace("{test} trace");
+		logger.debug("{test} debug");
+		logger.info("{test} info");
+		logger.warn("{test} warn ");
+		logger.error("{test} error");
+		return map;
+	}
+```
 
-# 8. 로깅과 예외처리
+# 8. 예외처리
+## 8.1 Spring 예외처리 방법
+- 전역처리 Global Level - **@ControllerAdvice**
+    - 예외처리를 한곳에 정의 해서 처리함.
+- 컨트롤러단에서 처리 Controller Level - @ExceptionHandler
+- 메소드 단위처리 Method level - try/catch
+- 비지니스 예외 처리
+    - sub system 당 1개의 런타임을 발생하도록 함.
+
+# 9. 인증과 인가
+## 9.1 인증방식의 변화
+- 과거는 SSO를 사용. SOA 기반 아키텍처는 적함하지 않음.
+
+# 10. Spring Security and JWT
+- Token 방식의 인증이 일반적이고, OAuth 방식도 있음.
+- JWT Json Web Token
+    - Token 생성방식이 다양해서, 표준화하여 생성화 한것.
+
+## 10.1 Spring Security
+- 인증과 권한 F/W
+
+## 10.2 주요 인증 방식
+- 로그인 기반 인증
+- 2단계 인증
+- 하드웨어 인증
+
+## 10.3 서버기반 인증 문제점
+- 세션처리로 동접자가 많으면 서버에 무리 발생
+    - ID/PWD(크레덴션 기반인증) 로 로그인하여 인증 후,  서버 메모리 공간에 저장함. 쿠키정보로 클라이언트로 내려보냄
+- 확장성이 복잡해짐
+    - EHCache, MamChached ... 
+- CORS (Cross-Origin Resource Sharing)
+    - 쿠키를 여러 도메인에서 관리 하는 것이 번거로움
+
+## 10.4 토큰기반 인증
+- Stateless이고 Scalability 함.
+- 보안성
+- Extensibility
+- 여러 플래폼 및 도메인 : CORS
+- 웹 표준 기반
+    - JWT - 토큰기반 인증 시스템 구현체
+
+## 10.5 JWT
+- [JWT 소개 사이트](https://jwt.io/) 
+- JWT 구조
+    - 헤더.내용.서명
+- 토큰 만들기
+    - 디펜던시 설정
+
+# 11. 테스트
+- JUnit 테스트
+- MockMvc (Controller mocking)
 
 
 # 교육정보
 - 교육명 : Spring RESTful API Service 개발
 - 강의SRC: https://github.com/soongon/restapp\
-- 교재안 : https://github.com/HiroSung/Study/blob/master/RestfulAPI/EDU_Spring%20Restful%20API%20Service.pdf
+- 교재안 : [교재안 Restful API](https://github.com/HiroSung/Study/blob/master/RestfulAPI/EDU_Spring%20Restful%20API%20Service.pdf)
 - 장소/기간 : KITRI / 2020.05.06~08
 - 강사 : 김순곤 / soongon@hucloud.co.kr
 
