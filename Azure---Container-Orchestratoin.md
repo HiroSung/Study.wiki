@@ -69,6 +69,18 @@ Status: Downloaded newer image for nginx:latest
 - docker run --name nginx -d -p 8080:80 nginx
 - docker ps # container 목록 조회
 - docker images #local 저장된 이미지 목록
+### Docker Images command
+- 컨테이너 실행
+> $ docker run [Options] [Image] [
+- 실행 중인 컨테이너 확인
+> $ docker ps
+> $ docker ps -a # 정지된 컨테이너 포함
+- 컨테이너 시작 , 재시작 , 종료
+> $ docker start / restart / stop [ 컨테이너 이름
+- 컨테이너 삭제
+> $ docker container rm [ 컨테이너 ID]
+- 모든 컨테이너 한번에 삭제 중지 후 삭제
+> $ docker container rm $(docker ps a q)
 ## 2.2 Lab. Docker Build & Push
 - html 내용 및 dockerfile 생성
 - 도커라이징
@@ -97,7 +109,10 @@ v1: digest: sha256:f48620a58aa13144c44dd83fc6caa3a80be81cb6367ad9728b3c896678afa
   - 이미지 삭제 : docker image rm -f $(docker images -q) 
     - 컨테이너 부터 삭제해야 이미지를 삭제할 수 있음.
 
-
+# 3. K8s
+- Container Orchestration
+- Cloud Platform : Azure, AWS, GCP
+- Azure (http://portal.azure.com) : admin5@gkn2019hotmail.onmicrosoft.com / skcc1234!! / 성은주
 
 
 
