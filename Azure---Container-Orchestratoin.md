@@ -121,6 +121,14 @@ v1: digest: sha256:f48620a58aa13144c44dd83fc6caa3a80be81cb6367ad9728b3c896678afa
 - admin5acr.azurerc.io/my-nginx:v1
 
 # 4. Cloud Client Setup
+```console
+# az account set --subscription "종량제1"
+# az aks get-credentials --resource-group admin5-Resource_Group --name admin5-k8s
+# az acr login --name admin5acr
+# az aks update -n admin5-k8s -g admin5-Resource_Group --attach-acr admin5acr
+# kubectl create deploy my-nginx --image=manchiro/my-nginx:v1
+# kubectl expose deploy my-nginx --type=LoadBalancer --port=80
+```
 
 # 5. 
 
