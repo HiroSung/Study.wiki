@@ -1,4 +1,4 @@
-# Introduct
+# 0. Intro
 - 교육 : Container Orchestration : CI/CD Pipeline
 - 일시/장소 : 2020 7/13~15. 805호
 - Chrome 브라우저 사용
@@ -9,18 +9,19 @@
 ## 실습환경
 - 시작 > Docker Desktop
 - 시작 > Ubuntu 18.04 LTS > 설치 : MS 로그인 하지 않아도 됨.
-## Docker (p32)
-- Icon Tray > Settings > Expose daemon on tcp://localhost:2375 without TLS 선택
+## Docker (교재 P32)
 - Local Respository가 Docer Daemon 임.
-### docker가 수행이 안된다면
-1. Windows 기능 켜기/끄기 -> Hyper - V 체크 해제 -> 재부팅
-2. 1번과 동일하게 Windows 기능 켜기/끄기 -> Hyper - V 체크 후 -> 재부팅
-3. gpedit.msc -> 로컬 그룹 정책 편집기에서 "컴퓨터 구성 -> 관리 템플릿 -> 시스템 - Device Guard -> 가상화 기반 보안 켜기 편집(더블클릭) -> 사용안함
+- Icon Tray > Settings > Expose daemon on tcp://localhost:2375 without TLS 선택
+  > docker가 수행이 안된다면
+  1. Windows 기능 켜기/끄기 -> Hyper - V 체크 해제 -> 재부팅
+  2. 1번과 동일하게 Windows 기능 켜기/끄기 -> Hyper - V 체크 후 -> 재부팅
+  3. gpedit.msc -> 로컬 그룹 정책 편집기에서 "컴퓨터 구성 -> 관리 템플릿 -> 시스템 - Device Guard -> 가상화 기반 보안 켜기 편집(더블클릭) -> 사용안함
 ## Docker Client, K8s Client , Azure Cli 설치
+- Ubuntu 설치
+- Docker cient 설치
+- AZcure Client 설치
 ## 도커 데몬과 도커 Client 연결 https://workflowy.com/s/msa/27a0ioMCzlpV04Ib#/35190b0d69d3
 - Docker client가 호출되는 요청을 Repository가 되도록 설정함.
-
-
 
 # 1. Linux 명령어
 - watch 명령어 : 입력한 명령어의 결과를 일정한 주기 초 단위 모니터링 하기 위한 명령  
