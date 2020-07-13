@@ -6,14 +6,19 @@
 - 공지 및 익명 게시판 :  https://slido.com/
 - 교재 : https://github.com/event-storming/container-orchestration/blob/master/Container_Orchestration(Azure)_v2.5.pdf
   - 실습 스크립트 룩업 (MSA 교육 : https://workflowy.com/s/msa/27a0ioMCzlpV04Ib )
-
-
-
 ## 실습환경
 - 시작 > Docker Desktop
 - 시작 > Ubuntu 18.04 LTS > 설치 : MS 로그인 하지 않아도 됨.
-## Docker
+## Docker (p32)
 - Icon Tray > Settings > Expose daemon on tcp://localhost:2375 without TLS 선택
+- Local Respository가 Docer Daemon 임.
+### docker가 수행이 안된다면
+1. Windows 기능 켜기/끄기 -> Hyper - V 체크 해제 -> 재부팅
+2. 1번과 동일하게 Windows 기능 켜기/끄기 -> Hyper - V 체크 후 -> 재부팅
+3. gpedit.msc -> 로컬 그룹 정책 편집기에서 "컴퓨터 구성 -> 관리 템플릿 -> 시스템 - Device Guard -> 가상화 기반 보안 켜기 편집(더블클릭) -> 사용안함
+## Docker Client, K8s Client , Azure Cli 설치
+## 도커 데몬과 도커 Client 연결 https://workflowy.com/s/msa/27a0ioMCzlpV04Ib#/35190b0d69d3
+- Docker client가 호출되는 요청을 Repository가 되도록 설정함.
 
 
 
@@ -43,11 +48,58 @@
 - 도커 이미지로 부터 생성
 - 격리된 파일시스템 , 시스템 자원 , 네트워크를 사용할 수 있는 독립공간 생성
 - 이미지를 읽기 전용으로 사용 , 이미지 변경 데이터는 컨테이너 계층에 저장
+### Docker Image Commands
+- docker run --name my-nginx -d -p 80:80 nginx
+  - 이미지 저장소(Docker hub)에서 nginx 이미지를 pull 하여 docker  container를 my-nginx 만들어줘.
+  - 사용자접속포트:노출포트 
+``` console
+skccadmin@SKCC18D00132:~$ docker run --name nginx -d -p 80:80 nginx
+Unable to find image 'nginx:latest' locally
+latest: Pulling from library/nginx
+8559a31e96f4: Pull complete
+1cf27aa8120b: Pull complete
+67d252a8c1e1: Pull complete
+9c2b660fcff6: Pull complete
+4584011f2cd1: Pull complete
+Digest: sha256:a93c8a0b0974c967aebe868a186e5c205f4d3bcb5423a56559f2f9599074bbcd
+Status: Downloaded newer image for nginx:latest
+84fba74735fb6c5c7c9934a42f4a942b8590bb8710ba939c24c9824f34af6b15
+```
+- docker run --name nginx -d -p 8080:80 nginx
+- docker ps # container 목록 조회
+- docker images #local 저장된 이미지 목록
+## 2.2 Lab. Docker Build & Push
+- html 내용 및 dockerfile 생성
+- 도커라이징
+  - 현재 폴더에 있는 Dockerfile로 이미지를 생성함.
+  - docker build -t (Docker-ID)/my-nginx:v1 . 
+```console
+skccadmin@SKCC18D00132:~/Dockerfile$ docker images
+REPOSITORY          TAG                 IMAGE ID            CREATED              SIZE
+manchiro/my-nginx   v1                  254d30fcb533        About a minute ago   132MB
+nginx               latest              0901fa9da894        2 days ago           132MB
+```
+  - docker login # docker에 로그인함
+  - docker push (Docker-ID)/my-nginx:v1
+```console
+skccadmin@SKCC18D00132:~/Dockerfile$ docker push manchiro/my-nginx:v1
+The push refers to repository [docker.io/manchiro/my-nginx]
+75675fafdf98: Pushed
+2808ec4a8ea7: Mounted from library/nginx
+4856db5e4f59: Mounted from library/nginx
+7ef35766ef7d: Mounted from library/nginx
+0e32546a8af0: Mounted from library/nginx
+13cb14c2acd3: Mounted from library/nginx
+v1: digest: sha256:f48620a58aa13144c44dd83fc6caa3a80be81cb6367ad9728b3c896678afa5ae size: 1569
+```
+  - 컨테이너 삭제 : docker container rm $(docker ps -a -q) 
+  - 이미지 삭제 : docker image rm -f $(docker images -q) 
+    - 컨테이너 부터 삭제해야 이미지를 삭제할 수 있음.
+
+
+
+
 
 
 # Q&A
-## docker가 수행이 안된다면
-1. Windows 기능 켜기/끄기 -> Hyper - V 체크 해제 -> 재부팅
-2. 1번과 동일하게 Windows 기능 켜기/끄기 -> Hyper - V 체크 후 -> 재부팅
-3. gpedit.msc -> 로컬 그룹 정책 편집기에서 "컴퓨터 구성 -> 관리 템플릿 -> 시스템 - Device Guard -> 가상화 기반 보안 켜기 편집(더블클릭) -> 사용안함
 
