@@ -112,10 +112,25 @@ v1: digest: sha256:f48620a58aa13144c44dd83fc6caa3a80be81cb6367ad9728b3c896678afa
 # 3. K8s
 - Container Orchestration
 - Cloud Platform : Azure, AWS, GCP
-- Azure (http://portal.azure.com) : admin5@gkn2019hotmail.onmicrosoft.com / skcc1234!! / 성은주
+- Azure (http://portal.azure.com) : admin5@gkn2019hotmail.onmicrosoft.com / skcc* / 성은주
+## 3.1 리소스 그룹명 : admin5-Resource_Group
+## 3.2 Kubernetes 서비스
+- 클러스터 만들기 : 쿠버네티스명 admin5-k8s
+## 3.3 컨테이너 레지스트리 : admin5acr, admin5acr.azurecr.io
+- 이미지 리파지토리로, docker hub의 나의 계정에 올리지 않고, 컨테이너에 등록하게됨.
+- admin5acr.azurerc.io/my-nginx:v1
 
+# 4. Cloud Client Setup
 
+# 5. 
 
+# 6.
 
-# Q&A
+# 통합 실습 (Final Project)
+- 분석/설계- 이벤트 스토밍 (40점), 구현 (30점), 운영 (30점)
+- 9월
+- TCL 통해 실습료 지원. 동일부분 구성원도 가능. Lab당 1백만원. 1명당 4만원. 교재비/식사/다과 지원가능.
+- 연구개발 주제를 Project 내용으로 가능함.
+- 연제경(팀), 노필호, 박유리, 성은주, 채민호
+
 
