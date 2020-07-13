@@ -1,3 +1,5 @@
+[day2](https://github.com/HiroSung/Study/wiki/Azure-Container-Orchestratoin-%232)
+[day3]
 # 0. Intro
 - 교육 : Container Orchestration : CI/CD Pipeline
 - 일시/장소 : 2020 7/13~15. 805호
