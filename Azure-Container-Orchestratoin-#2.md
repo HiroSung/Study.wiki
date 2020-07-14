@@ -118,9 +118,11 @@ status:
 ```    
 - 부하를 발생하는 방법 : 중 조심해야 할것 . External IP 로 만든 후 호출하지 말아라.
   - 클라우드 내에서 테스트를 해라. 
+```console
+  > kubectl create -f siege.yaml
   > kubectl exec -it siege -- /bin/bash
-
   > siege -c30 -t30S -v http://php-apache  : -C 30명의 사용자가 -t 30초 동안 http 서비스를 호출해라.
+```
 
 ## 1.7 배포전략
 - Recreate : 다운하고 배포하고 스타트.
