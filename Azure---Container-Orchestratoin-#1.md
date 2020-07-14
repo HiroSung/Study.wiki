@@ -11,6 +11,7 @@
 ## 실습환경
 - 시작 > Docker Desktop
 - 시작 > Ubuntu 18.04 LTS > 설치 : MS 로그인 하지 않아도 됨.
+- Ubuntu에서 Azure Client 설치
 ## Docker (교재 P32)
 - Local Respository가 Docer Daemon 임.
 - Icon Tray > Settings > Expose daemon on tcp://localhost:2375 without TLS 선택
