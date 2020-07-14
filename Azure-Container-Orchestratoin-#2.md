@@ -94,6 +94,32 @@ REVISION  CHANGE-CAUSE
 2         v2 is nginx:1.9.1
 3         <none>
 ```
+- (오토 스케일링 설정, hpa: HorizontalPodAutoscaler )
+  > kubectl top pods
+  > kubectl top nodes
+  > kubectl apply -f https://k8s.io/examples/application/php-apache.yaml  - apache 생성 : 
+  > kubectl autoscale deployment php-apache --cpu-percent=20 --min=1 --max=10
+  > kubectl get hpa php-apache -o yaml
+    ```xml
+spec:
+  maxReplicas: 10
+  minReplicas: 1
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: php-apache
+  targetCPUUtilizationPercentage: 20
+status:
+  currentCPUUtilizationPercentage: 0
+  currentReplicas: 1
+  desiredReplicas: 1
+```    
+- 부하를 발생하는 방법 : 중 조심해야 할것 . External IP 로 만든 후 호출하지 말아라.
+  - 클라우드 내에서 테스트를 해라. 
+  > kubectl exec -it siege -- /bin/bash
+  > siege -c30 -t30S -v http://php-apache  : -C 30명의 사용자가 -t 30초 동안 http 서비스를 호출해라.
+
+
 ## 1.7 배포전략
 - Recreate : 다운하고 배포하고 스타트.
 - Ramped (=Rolling Update) : 깜박이면서, 하나씩 순차적으로 배포함 (k8s의 기본 배포 전략). 
@@ -101,5 +127,49 @@ REVISION  CHANGE-CAUSE
 - Canary : 새로운 버젼을 배포 후, 특정 Request만 사용하도록 설정. 
 - A/B Testing
 - Shadow
+## 1.8 Namespaces
+```console
+# kubectl create ns admin5
+# kubectl create deploy my-nginx4 --image=nginx -n admin5
+# kubectl expose deploy my-nginx3 --type=LoadBalancer --port=80 -n=admin5
+#  kubectl get all -n=admin5
+skccadmin@SKCC18D00132:~/container-orchestration/yaml/replicaset$ kubectl get all -n=admin5
+NAME                             READY   STATUS    RESTARTS   AGE
+pod/my-nginx3-9d6bb446b-7qsdw    1/1     Running   0          2m38s
+pod/my-nginx3-9d6bb446b-l8vtj    1/1     Running   0          2m38s
+pod/my-nginx3-9d6bb446b-m7f6c    1/1     Running   0          6m56s
+pod/my-nginx3-9d6bb446b-str45    1/1     Running   0          2m38s
+pod/my-nginx3-9d6bb446b-whdfg    1/1     Running   0          2m38s
+pod/my-nginx4-6fc7f8b4f8-9wz9v   1/1     Running   0          5m18s
+
+NAME                TYPE           CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
+service/my-nginx3   LoadBalancer   10.0.242.183   <pending>     80:31012/TCP   3s
+
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/my-nginx3   5/5     5            5           6m56s
+deployment.apps/my-nginx4   1/1     1            1           5m18s
+
+NAME                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/my-nginx3-9d6bb446b    5         5         5       6m56s
+replicaset.apps/my-nginx4-6fc7f8b4f8   1         1         1       5m18s
+# kubectl delete deploy,service,pod --all
+
+```
+## 1.9 Services
+### 1.9.1 Service Discovery
+- Service 는 클라이언트가 애플리케이션에 접근하는 Kubernetes 의 채널로 런타임시 , 이를 검색할 수 있는 방법이 필요
+### 1.9.2 ServiceType
+- Service 생성 시 IP 주소 할당 방식과 서비스 연계 등에 따라 4 가지로 구분
+  - ClusterIP
+  - NodePort
+  - LoadBalancer
+  - ExternalName
+- G/W 역할을 하는 한개만 만들게 됨. 비용과 관련이 있음. 보안. 나머지 파트는 토큰만 체크하도록 하면 됨.
+- IngressControlor는 : NodePort Type으로 생성함.
+- 클라우드내 서비스 URL
+  - --- : 객체의 구분자
+  - -- : array
+  > curl http://php-apache.default.svc.cluster.local
+  > curl [서비스명].[namespace].[서핏스]
 
 #2.
