@@ -95,11 +95,13 @@ REVISION  CHANGE-CAUSE
 3         <none>
 ```
 - (오토 스케일링 설정, hpa: HorizontalPodAutoscaler )
+```console
   > kubectl top pods
   > kubectl top nodes
   > kubectl apply -f https://k8s.io/examples/application/php-apache.yaml  - apache 생성 : 
   > kubectl autoscale deployment php-apache --cpu-percent=20 --min=1 --max=10
   > kubectl get hpa php-apache -o yaml
+```
 ```xml
 spec:
   maxReplicas: 10
