@@ -192,5 +192,35 @@ default (default)   kubernetes.io/azure-disk   5h55m
 managed-premium     kubernetes.io/azure-disk   5h55m  (SSD  기반)
 ```
 ## 1.11 ConfigMap
+### 1.11.1 
+- 컨테이너 이미지로부터 설정 정보를 분리할 수 있게 해줌.
+- 동일한 이미지로 개발/운영에 불변하게 설정하기 위함.
+- https://workflowy.com/s/msa/27a0ioMCzlpV04Ib#/6ce6be6e8804
+```console
+$ docker build -t admin5acr.azurerc.io/cm-sandbox:v1 .
+$ docker push admin5acr.azurerc.io/cm-sandbox:v1
+# 위 2 명령행을 아래 하나의 명령으로 수행 가능
+$ az acr build --registry admin5acr --image admin5acr.azurecr.io/cm-sandbox:v1 .
+$ 
+```
+## 1.12 Secrets
+- ConfigMap 이 일반적인 환경 설정 정보나 Config 정보를 저장하도록 디자인 되었다면 , 보안이 중요한 패스워드나 API 키 , 인증서 파일들은 Secret 에 저장
+```console
+skccadmin@SKCC18D00132:~/container-orchestration/yaml/configmap$ echo test | base64
+dGVzdAo=
+skccadmin@SKCC18D00132:~/container-orchestration/yaml/configmap$ echo dGVzdAo= | base64 --decode
+test
+$ az acr build --registry admin5acr --image cm-sandbox:v2 .
 
-#2.
+```
+- Master에 저장되고 2M의 제약이 있음.
+## 1.13 Liveness Probes & Readiness Probes
+- pod가 platform에게 상태를 주기적으로 알려주는 서비스임.
+- Probe Types : 체크하는 방식 - Command probe, HTTP probe, TCP probe
+- Liveness Probes
+- Readiness Probes : 준비가 되었는지 확인해서 준비가 되면 Traffice을 전달함.
+  - autoscale out 되는 중 서비스를 보내지 않음. 
+- Difference between Liveness and Readiness
+  - Liveness probe 는 컨테이너의 상태가 비정상이라고 판단하면 , 해당 Pod 를 재시작하는데 반해
+  - Readiness probe 는 컨테이너가 비정상일 경우에는, 해당 Pod 를 사용할 수 없음으로 표시하고 , 서비스등에서 제외한다.
+
