@@ -123,7 +123,6 @@ v1: digest: sha256:f48620a58aa13144c44dd83fc6caa3a80be81cb6367ad9728b3c896678afa
 - 이미지 리파지토리로, docker hub의 나의 계정에 올리지 않고, 컨테이너에 등록하게됨.
 - admin5acr.azurerc.io/my-nginx:v1
 
-# 4. Cloud Client Setup
 ```console
 # az account set --subscription "종량제1"
 # az aks get-credentials --resource-group admin5-Resource_Group --name admin5-k8s
@@ -132,10 +131,6 @@ v1: digest: sha256:f48620a58aa13144c44dd83fc6caa3a80be81cb6367ad9728b3c896678afa
 # kubectl create deploy my-nginx --image=manchiro/my-nginx:v1
 # kubectl expose deploy my-nginx --type=LoadBalancer --port=80
 ```
-
-# 5. 
-
-# 6.
 
 # 통합 실습 (Final Project)
 - 분석/설계- 이벤트 스토밍 (40점), 구현 (30점), 운영 (30점)
