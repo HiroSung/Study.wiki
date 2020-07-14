@@ -54,4 +54,6 @@ NAME                                          DESIRED   CURRENT   READY   AGE
 replicaset.apps/my-nginx-74dcffd6ff           1         1         1       3m5s
 replicaset.apps/nginx-deployment-54f57cf6bf   2         2         2       27m
 ```
+- External IP 로 브라우저에서 조회하면 index.html 내용이 조회됨. http://40.82.129.79
+
 
