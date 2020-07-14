@@ -64,8 +64,8 @@ replicaset.apps/nginx-deployment-54f57cf6bf   2         2         2       27m
 - RAM(GiB) : 1초/1byte가 돈이기 때문에 정확한 사이즈를 표현하기 위해서 사용하는 단위임. Gibibyte.
 ## 1.5 ReplicaSets
 - kubectl scale type/type명 --replicas=개수
-  > kubectl scale replicaset/frontend --replicas=5 : replica 개수 조정
-  > kubectl scale deployment/my-nginx --replicas=3
+  - kubectl scale replicaset/frontend --replicas=5 : replica 개수 조정
+  - kubectl scale deployment/my-nginx --replicas=3
 ## 1.6 Rolling update
 - 노드의 수를 늘리고 줄이는 것은 Scale out/in 이고, 
 - 노드의 성능을 늘리고 줄이는 것은 Scale Up/Down 이다
@@ -176,5 +176,21 @@ replicaset.apps/my-nginx4-6fc7f8b4f8   1         1         1       5m18s
   > curl [서비스명].[namespace].[서핏스]
   - 예
   > curl http://php-apache.default.svc.cluster.local
+## 1.10 Volumes
+- 쿠버네티스는 여러 호스트에 걸처 Stateless 한 컨테이너를 마이크로서비스로 배포하는 것이 목표이기에 영속성 있는 저장장치 (Persistent Value)를 고려해야 함.
+### 1.10.1 emptyDir (P.126)
+### 1.10.2 PersistentVolume & PersistentVolumeClaim
+- PV vs PVC
+  - PV : 정의된 용량만큼 pod를 사용할 수 있음.
+- provisioning : POD가 원하는 만큼의 스토리지를 인프라 적으로 설정하는 것.
+```console
+skccadmin@SKCC18D00132:~/container-orchestration/yaml$ kubectl get storageclass  (=sc)
+NAME                PROVISIONER                AGE
+azurefile           kubernetes.io/azure-file   23h
+azurefile-premium   kubernetes.io/azure-file   23h
+default (default)   kubernetes.io/azure-disk   5h55m
+managed-premium     kubernetes.io/azure-disk   5h55m  (SSD  기반)
+```
+## 1.11 ConfigMap
 
 #2.
