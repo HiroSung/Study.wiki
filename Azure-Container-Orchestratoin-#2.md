@@ -55,14 +55,51 @@ replicaset.apps/my-nginx-74dcffd6ff           1         1         1       3m5s
 replicaset.apps/nginx-deployment-54f57cf6bf   2         2         2       27m
 ```
 - External IP 로 브라우저에서 조회하면 index.html 내용이 조회됨. http://40.82.129.79
-## 1.3 Cloud Trouble Shooting
+##1.3 Cloud Trouble Shooting
 1. kubectl describe pod pod명 : 어떻게 생성되었는지 이력
 2. kubectl logs pod명 -f : kube로그로 확인
 3. kubectl exec -it pod명 -- /bin/bash : POD로그 확인
-
-## 1.4 클라우드 서비스 성능 확인
+##1.4 클라우드 서비스 성능 확인
 - Azure Portal 에서 >  쿠버네티스 서비스 > 나의 클러스터서비스 선택 > 노드풀 > 내가 선택한 "admin5-k8s | 노드 풀" 선택하면 상세 내용 조회 가능.
 - RAM(GiB) : 1초/1byte가 돈이기 때문에 정확한 사이즈를 표현하기 위해서 사용하는 단위임. Gibibyte.
-
+##1.5 ReplicaSets
+- kubectl scale type/type명 --replicas=개수
+  > kubectl scale replicaset/frontend --replicas=5 : replica 개수 조정
+  > kubectl scale deployment/my-nginx --replicas=3
+##1.6 Rolling update
+- 노드의 수를 늘리고 줄이는 것은 Scale out/in 이고, 
+- 노드의 성능을 늘리고 줄이는 것은 Scale Up/Down 이다
+- CF) deployment의 버젼을 변경하는 방법
+  1. kubectl delete deployment ... 삭제 하고 다시 생성
+  2. kubectl apply -f yaml 명 --- 다시 반영
+  3. kubectl set image .. 로 변경
+    > kubectl set image deployment/nginx deployment nginx=nginx:1.9.1
+- 변경하기
+  > CF) kubectl edit deployment nginx-deployment    
+```console
+skccadmin@SKCC18D00132:~/container-orchestration/yaml/replicaset$ kubectl set image deploy nginx-deployment nginx=nginx:1.9.1
+skccadmin@SKCC18D00132:~/container-orchestration/yaml/replicaset$ kubectl get deployment -o wide
+NAME               READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                             SELECTOR
+my-nginx           2/2     2            2           3h17m   my-nginx     admin5acr.azurecr.io/my-nginx:v2   app=my-nginx
+my-nginx3          0/1     1            0           169m    nginx        manchiro/nginx                     app=my-nginx3
+nginx-deployment   2/2     2            2           3h41m   nginx        nginx:1.9.1                        app=nginx
+# kubectl rollout history deploy nginx-deployment
+deployment.apps/nginx-deployment
+REVISION  CHANGE-CAUSE
+1         <none>
+2         v2 is nginx:1.9.1
+# kubectl rollout undo deploy nginx-deployment  - 이전버전으로 다시 올림
+deployment.apps/nginx-deployment
+REVISION  CHANGE-CAUSE
+2         v2 is nginx:1.9.1
+3         <none>
+```
+##1.7 배포전략
+- Recreate : 다운하고 배포하고 스타트.
+- Ramped (=Rolling Update) : 깜박이면서, 하나씩 순차적으로 배포함 (k8s의 기본 배포 전략). 
+- Blue/Green : 현재 서비스는 Blue. 새로운 서비스는 Green. Zero Downtime이 발생하지만 비용이 발생함. (*예상문제)
+- Canary : 새로운 버젼을 배포 후, 특정 Request만 사용하도록 설정. 
+- A/B Testing
+- Shadow
 
 #2.
