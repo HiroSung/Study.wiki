@@ -100,7 +100,7 @@ REVISION  CHANGE-CAUSE
   > kubectl apply -f https://k8s.io/examples/application/php-apache.yaml  - apache 생성 : 
   > kubectl autoscale deployment php-apache --cpu-percent=20 --min=1 --max=10
   > kubectl get hpa php-apache -o yaml
-    ```xml
+```xml
 spec:
   maxReplicas: 10
   minReplicas: 1
@@ -117,8 +117,8 @@ status:
 - 부하를 발생하는 방법 : 중 조심해야 할것 . External IP 로 만든 후 호출하지 말아라.
   - 클라우드 내에서 테스트를 해라. 
   > kubectl exec -it siege -- /bin/bash
-  > siege -c30 -t30S -v http://php-apache  : -C 30명의 사용자가 -t 30초 동안 http 서비스를 호출해라.
 
+  > siege -c30 -t30S -v http://php-apache  : -C 30명의 사용자가 -t 30초 동안 http 서비스를 호출해라.
 
 ## 1.7 배포전략
 - Recreate : 다운하고 배포하고 스타트.
@@ -169,7 +169,8 @@ replicaset.apps/my-nginx4-6fc7f8b4f8   1         1         1       5m18s
 - 클라우드내 서비스 URL
   - --- : 객체의 구분자
   - -- : array
-  > curl http://php-apache.default.svc.cluster.local
   > curl [서비스명].[namespace].[서핏스]
+  - 예
+  > curl http://php-apache.default.svc.cluster.local
 
 #2.
