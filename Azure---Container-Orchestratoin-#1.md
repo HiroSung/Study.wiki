@@ -1,12 +1,12 @@
 [day2](https://github.com/HiroSung/Study/wiki/Azure-Container-Orchestratoin-%232)
-[day3]
+[day3](https://github.com/HiroSung/Study/wiki/Azure-Container-Orchestratoin-%233)
 # 0. Intro
 - 교육 : Container Orchestration : CI/CD Pipeline
 - 일시/장소 : 2020 7/13~15. 805호
 - Chrome 브라우저 사용
-- https://github.com/event-storming/container-orchestration
 - 공지 및 익명 게시판 :  https://slido.com/
 - 교재 : https://github.com/event-storming/container-orchestration/blob/master/Container_Orchestration(Azure)_v2.5.pdf
+  - Git : https://github.com/event-storming/container-orchestration
   - 실습 스크립트 룩업 (MSA 교육 : https://workflowy.com/s/msa/27a0ioMCzlpV04Ib )
 ## 실습환경
 - 시작 > Docker Desktop
