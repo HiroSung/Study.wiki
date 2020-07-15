@@ -81,5 +81,72 @@ $ kubectl top pods
 - Worker node
   - 마스터 서버와 통신하면서 필요한 Pod 를 생성하고 네트워크와 볼륨을 설정
   - Container runtime
-  - Kubulet : cri-shim(현재는 cri-o) Interface로 Pod와 통신함. Kubelet 은 Container Runtime Interface(CRI) 를 이용하여 컨테이너 런타임에 연결
+  - Kubulet : cri-shim(현재는 cri-o) Interface로 Pod와 통신함. Kubelet 은 Container Runtime Interface(CRI) 를 이용하여 컨테이너 런타임에연결
   - Kube-proxy
+
+# 9. Istio(참고)
+- IBM/GCP는 managed 서비스로 되어 있음.
+## 9.1 Service Mesh-Service to Service Communicator
+- Service Mesh 는 마이크로서비스 간의 통신을 담당하는 요소
+- 서비스간 통신을 위해서는 Service Discovery, Fault Tolerance, Traffice Routing, Security 등의 기능 필요.
+- 동기식 : url connection 으로 처리 . RestTemplate 로 처리.
+- Outer Architecture 
+- Inner Architecture
+## 9.2 Service Mesh (P.144)
+- 종류 : 코드 기반, 라이브러리 기반, Proxy 기반
+- Sidecar proxy = envoy = Inter micro service
+- API Gateway는 마이크로서비스 그룹의 외부 경계에 위치하여 역할을 수행하지만, Service Mesh는 경계 내부에서 그 역할을 수행
+- kiali : 모니터링 서비스
+## 9.3 설치 & tutorial
+- https://workflowy.com/s/msa/27a0ioMCzlpV04Ib#/11854fa160d1
+- 사용방법
+  - (1. using Istio kube-inject every K8s object)
+  - (2. using Istio Enabled Namespace)  
+- Lab. Istio Tutorial Setup : Istio Gateway 설치 및 서비스 라우팅(VirtualService) 생성 
+```yml
+skccadmin@SKCC18D00132:~/git/istio-tutorial$ cat customer/kubernetes/Gateway.yml
+apiVersion: networking.istio.io/v1alpha3
+kind: Gateway
+metadata:
+  name: customer-gateway
+spec:
+  selector:
+    istio: ingressgateway # use istio default controller *** istio를 사용하겠다
+  servers:
+  - port:
+      number: 80
+      name: http
+      protocol: HTTP
+    hosts:
+    - "*"
+---
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: customer-gateway
+spec:
+  hosts:
+  - "*"
+  gateways:
+  - customer-gateway
+  http:
+  - match:
+    - uri:
+        prefix: /customer   # / customer로 접속이 되면 customer 로 routing 하겠다.
+    rewrite:
+      uri: /
+    route:
+    - destination:
+        host: customer
+        port:
+          number: 8080
+```
+- 서비스 메시 모니터링 및 트레이싱 시스템의 외부접속 환경설정
+  - kubectl edit  : 수행중인 서비스 정보를 변경할때 
+  - kubectl edit svc jaeger-query -n istio-system  : 분산추적시스템
+  - kubectl edit svc kiali -n istio-system : 모니터링
+```
+* service/istio-ingressgateway 40.82.130.173 
+* jaeger : http://40.82.134.81:16686
+* kiali : http://40.82.129.216:20001
+```
