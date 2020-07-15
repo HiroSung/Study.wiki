@@ -1,4 +1,6 @@
-Day2
+[day1](https://github.com/HiroSung/Study/wiki/Azure---Container-Orchestratoin-%231)
+[day2](https://github.com/HiroSung/Study/wiki/Azure-Container-Orchestratoin-%232)
+[day3](https://github.com/HiroSung/Study/wiki/Azure-Container-Orchestratoin-%233)
 
 # Azure 실습 
 - Azure는 구독 기반에 과금 차징을 함.
