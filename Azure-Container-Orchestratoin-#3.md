@@ -150,3 +150,144 @@ spec:
 * jaeger : http://40.82.134.81:16686
 * kiali : http://40.82.129.216:20001
 ```
+## 9.4 Istio Improved Routing & Rule
+- (사용자 선호도에 따른 추천 서비스 라우팅 정책 설정)
+- (VirtualService, DestinationRule 설정, v2로 100% 라우팅)
+- VirutalService : 들어온 트래픽에 대한 라우팅 정책 관리
+- DestinationRule : 라우팅 대상 서비스로의 도달 규칙설정
+- Client 브라우저 유형별 스마트 라우팅
+```
+skccadmin@SKCC18D00132:~/git/istio-tutorial$ cat istiofiles/virtual-service-firefox-recommendation-v2.yml
+apiVersion: networking.istio.io/v1alpha3
+kind: VirtualService
+metadata:
+  name: recommendation
+spec:
+  hosts:
+  - recommendation
+  http:
+  - match:
+    - headers:
+        baggage-user-agent:
+          regex: .*Firefox.*
+    route:
+    - destination:
+        host: recommendation
+        subset: version-v2
+  - route:
+    - destination:
+        host: recommendation
+        subset: version-v1
+```  
+
+# 10. Circuit Breaking
+- Event Storming은 Message Queueing 방식으로 처리함.
+- 동기기반의 호출을 할때 시간지체가 발생할때 보완해 주는 것.
+- callback 을 가진 hystrix 임.
+- [CB 유스케이스] 
+  - 1. Connection Max & Pending 수에 따른 Circuit Breaker
+```
+# DestinationRule 를 생성하여 CB가 발생할 수 있도록 Connection pool 설정 
+kubectl apply -f - <<EOF
+apiVersion: networking.istio.io/v1alpha3
+kind: DestinationRule
+metadata:
+  name: dr-httpbin
+  namespace: istio-cb-ns
+
+spec:
+  host: httpbin
+  trafficPolicy:   # istio의 두꺼비집 정책. circuit  오픈되면 흐르지 않음.
+    connectionPool:
+      http:
+        http1MaxPendingRequests: 1   # 강제로 걸리도록 하기 위한것
+        maxRequestsPerConnection: 1
+EOF
+```    
+  - 2. Load balancing pool의 인스턴스 상태에 기반한 Circuit Breaker. ==> 가장 많이 사용하는 타입
+```yml
+kubectl apply -f - <<EOF
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-server-1
+  namespace: istio-cb-ns
+  labels:
+    app: hello
+spec:
+  containers:
+  - name: hello-server-1
+    image: docker.io/honester/hello-server:latest
+    imagePullPolicy: IfNotPresent
+    env:
+    - name: VERSION
+      value: "v1"
+    - name: LOG
+      value: "1"
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-server-2
+  namespace: istio-cb-ns
+  labels:
+    app: hello
+spec:
+  containers:
+  - name: hello-server-2
+    image: docker.io/honester/hello-server:latest
+    imagePullPolicy: IfNotPresent
+    env:
+    - name: VERSION
+      value: "v2"
+    - name: LOG
+      value: "1"
+    - name: RANDOM_ERROR   # 20%의 확률로 오류 발생 
+      value: "0.2"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-hello
+  namespace: istio-cb-ns
+  labels:
+    app: hello
+spec:
+  selector:
+    app: hello
+  ports:
+  - name: http
+    protocol: TCP
+    port: 8080
+EOF
+```
+  - 로그 정보 확인
+    > kubectl logs -f hello-server-2 -c hello-server-2 -n istio-cb-ns
+  - status가 200 이 아니면 Retry 하게 됨.
+    > 10번 호출 모두 성공한 보여지므로 클라이언트 요청에 따라 에러가 Return 되지는 않는다. 하지만, 실제로는 hello-server-2 pod 에서 내부 로직에 따라 20% 확률로 에러를 발생했고, 이에 클라이언트(httpbin Pod)의 Proxy가 자동으로 재 요청했음을 알 수 있다. 실 서비스 환경에서는 한번 503 Code가 발생하면,  지속해서 발생할 확률이 높으므로, Circuit Breaker를 통해 이를 차단해야 한다.
+```yml
+kubectl apply -f - <<EOF
+apiVersion: networking.istio.io/v1alpha3
+kind: DestinationRule
+metadata:
+  name: dr-hello
+  namespace: istio-cb-ns
+spec:
+  host: svc-hello
+  trafficPolicy:
+    outlierDetection:   # 감지한다.
+      interval: 1s
+      consecutiveErrors: 1  # 지속적으로 1번이라도 발생하면
+      baseEjectionTime: 3m   # 3분동안 라이팅 테이블에서 제외시킴
+      maxEjectionPercent: 100   # 모든것이 방출됨. 단한번의 오류에 대해서 처리 하지 않음.
+EOF
+```
+
+- istio 설정정보 확인
+  > kubectl describe svc istio-ingressgateway -n istio-system
+  
+
+# 참고
+- 무료구독을 만들고 서비스 테스트 하면 제약이 많음. (public ip, 6core 초과 못함. ... 등)
+- 그래서 TCL  활용해 보시라~
+
