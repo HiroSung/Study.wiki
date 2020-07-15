@@ -1,4 +1,4 @@
-[Cloud Orch.](https://github.com/HiroSung/Study/wiki/Azure---Container-Orchestratoin-%231)
+[Azure Container Orchestratoin](https://github.com/HiroSung/Study/wiki/Azure---Container-Orchestratoin-%231)
 
 [Angular](https://github.com/HiroSung/Study/wiki/Angular)
 
