@@ -1,3 +1,7 @@
+[day1](https://github.com/HiroSung/Study/wiki/Azure---Container-Orchestratoin-%231)
+[day2](https://github.com/HiroSung/Study/wiki/Azure-Container-Orchestratoin-%232)
+[day3](https://github.com/HiroSung/Study/wiki/Azure-Container-Orchestratoin-%233)
+
 Workflowy : https://workflowy.com/s/msa/27a0ioMCzlpV04Ib#/69f581576ade
 
 # 1. Ingress
