@@ -45,3 +45,17 @@ admin29@Azure:~/git$ git remote add origin [git 경로]
 - Dependency : jar 파일
 - Profile
 - POM : pom.xml
+
+# 4.Azure Devops
+
+# 5.Azure Pipeline
+1. 리소스를 찍는다.
+2. 파이프라인의 템플릿을 지정함.
+- Container registry : 전체 경로
+- Container repository : 이미지명
+## 5.1 CI/CD #1 Dockerizing & API Based Containerizing
+## 5.2 CI/CD #2 Dockerizing & YAML 기반 CD Pipeline
+
+# CF
+- https://github.com/event-storming
+- https://github.com/msa-ez
