@@ -115,7 +115,7 @@ v1: digest: sha256:f48620a58aa13144c44dd83fc6caa3a80be81cb6367ad9728b3c896678afa
 # 3. K8s
 - Container Orchestration
 - Cloud Platform : Azure, AWS, GCP
-- Azure (http://portal.azure.com) : admin5@gkn2019hotmail.onmicrosoft.com / skcc* / 성은주
+- Azure (http://portal.azure.com) : 
 ## 3.1 리소스 그룹명 : admin5-Resource_Group
 ## 3.2 Kubernetes 서비스
 - 클러스터 만들기 : 쿠버네티스명 admin5-k8s
