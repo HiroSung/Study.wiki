@@ -15,9 +15,73 @@
 ## EventStorming
 - [MSA School - 일반적인 CNA 구현](http://msaschool.io/#/%EC%84%A4%EA%B3%84--%EA%B5%AC%ED%98%84--%EC%9A%B4%EC%98%81%EB%8B%A8%EA%B3%84/04_%EA%B5%AC%ED%98%84/03_%EC%9D%BC%EB%B0%98%EC%A0%81%EC%9D%B8%20CNA%20%EA%B5%AC%ED%98%84)
 - bounded context  단위로 서비스의 단위를 구성함.
-- **EventStorming의 마지막은 **
+- **EventStorming의 마지막은**
   - Policy는 누가 할 것인지 작업이 필요함. ==> **Context Mapping**
   - Event와  Policy간에 연결을 하면 Pub/Sub 이 생성됨. ==> 비동기. Wating 없음. 호출하고 끝남. Queue모듈이 필요함.
   - Event와 Command간에 연결하면 Req/Res  ==> 동기. Wating.
-- 
+  - 조회는 Event가 아님.
+  - 시나리오가 설명되어야 함.
+    - 고객이 주문을 하게 되면 "주문됨"이라는 이벤트를 발생하고, Ship를 호출하여  배송에서느 Shipped  라는 이벤트를 발생함.
+    - Event는 Aggregate에서 발생됨.
+- CNA가 지향하는 EventStorming이 Arch는 Pub/Sub 이다.
+- RESTAPI
+  - "http REST_METHOD,  url"
+  - Method : POST(생성), GET(조회), PUT/PATCH(수정), DELTE(삭제)
+- HTTPie (https://httpie.org/)
+  - 온라인 콘솔 툴임. 
+  - Hands-On Target Server : http://jsonplaceholder.typicode.com/todos
+
+## 일반적인 CNA  구현
+- HTTPie 설치 
+- Spring Initializer 에서 POM 생성 - H2, JPA, Rest Repository 추가
+- 코딩
+  - Aggregate 생성
+  - Command 생성
+    - CF : netstat -ano | findstr "PID :8080"
+  - MVN > demo > Plugins > spring-boot > spring-boot:run  실행하여 tomcat 수행함.
+  - console에 "started" 메시지 확인
+```console
+C:\CNA\demo>http http://localhost:8080
+HTTP/1.1 200
+Connection: keep-alive
+Content-Type: application/hal+json
+Date: Mon, 10 Aug 2020 05:46:54 GMT
+Keep-Alive: timeout=60
+Transfer-Encoding: chunked
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+
+{
+    "_links": {
+        "products": {
+            "href": "http://localhost:8080/products"
+        },
+        "profile": {
+            "href": "http://localhost:8080/profile"
+        }
+    }
+}
+C:\CNA\demo>
+```
+  - Event 생성
+    - 이벤트의 출처는 Aggregate이며, Aggregate 가지는 속성으로 데이터를 처리할 수 있음.
+    - ProductChanged
+    - 우리팀의 이벤트는 타팀의 요구에 의해서 오픈(생성)하게 됨. 
+  - Event 발행 (Event Raise)
+    - 나 다음에 수행할 것을 지정하는것 Trigger 하게됨.
+    - POST / PATCH / DELETE
+  - 카프카 설치 / 주키퍼 설치 . 실행
+    - Middleware - Kafka  
+    - 카프카는 분산 환경 코디네이터(Coordinator)인 주키퍼 위에서 작동을 합니다. 주키퍼를 먼저 실행하고, 카프카를 이어서 실행합니다.
+    - POM.xml 수정 후, Reimport 해야함.
+    - 카프카 설치시 기본 포트가 9092
+    > #kafka-console-consumer.bat --bootstrap-server http://localhost:9092 --topic shop --from-beginning
+    - http POST localhost:8080/products name=“TV” stock=10 수행하여 콘솔에 찍히는 내용 확인.
+  - 이벤트를 수신하는 Policy 를 생성
+    - Event에 대응되는 Policy(폴리시)는 다른 마이크로서비스(팀)에서 수신 합니다.
+즉, 상품 서비스에서 ProductChanged 이벤트가 발생하면 주문이나 배송 서비스에서 이를 수신 후 각 서비스에 맞는 Biz-Logic을 처리하지만, 편의상 Kafka로부터 메세지 수신만 확인합니다.
+   
+
+    
   
