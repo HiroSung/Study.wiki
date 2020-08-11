@@ -115,3 +115,71 @@ C:\CNA\demo>
   - gateway
   - application.yml 내용 확인
   - docker 파일 내용 확인
+
+## Intelij 코딩
+- 소스 다운로딩
+  - 교재 : https://github.com/event-storming/docs
+- InteliJ 폴더 선택
+- 스타트
+  - 주키퍼 스타트 : zookeeper-server-start.bat ../../config/zookeeper.properties
+  - 카프카 스타트 : kafka-server-start.bat ../../config/server.properties
+  - 이벤트수신 모니터 : kafka-console-consumer.bat --bootstrap-server http://localhost:9092 --topic local --from-beginning
+  - pom.xml > plugin - spring-boot:run 실행 (order, delivery, gateway)
+    - Kafka ; 토픽 : 특정 데이터 스트림. 메시지를 구분하는 통로
+```console
+# netstat -ano | findstr PID "808"
+# http GET http://localhost:8081
+# http POST http://localhost:8081/orders productId=1001 qty=10
+```
+- order에 있는 Ordered가 delivery에 Ordered로 똑같이 존재함. why?
+  - Contract test
+  - Event & Policy 규약임
+- 동기호출
+  - spring 에서 RestTemplate
+  - cloud는 FeignClient 사용함.
+  - 서버 to 서버 
+  - interface, FeignClient 설정하면 됨.
+```java (order > ... > CancelationService.java)
+@FeignClient(name="delivery", url="http://localhost:8082")  // cloud 안에서 호출하는 주소.  delivery
+public interface CancellationService {
+
+    @RequestMapping(method= RequestMethod.POST, path="/cancellations")
+    public void cancel(@RequestBody Cancellation cancellation);
+
+}
+```  
+  -  Order 하는 부분ㅇ
+```java
+    @PreRemove
+    public void onPreRemove(){
+        OrderCanceled orderCanceled = new OrderCanceled();
+        BeanUtils.copyProperties(this, orderCanceled);
+        orderCanceled.publishAfterCommit();
+
+        //Following code causes dependency to external APIs
+        // it is NOT A GOOD PRACTICE. instead, Event-Policy mapping is recommended.
+
+        local.external.Cancellation cancellation = new local.external.Cancellation();
+        // mappings goes here. 아래내용 추가
+        cancellation.setOrderId(this.getId());
+        cancellation.setStatus("DELIVERY CANCELLED");
+
+        OrderApplication.applicationContext.getBean(local.external.CancellationService.class)
+            .cancel(cancellation);
+
+
+    }
+
+```  
+  - order 재시작
+```
+# http POST http://localhost:8081/orders productId=1 qty=10
+# http POST http://localhost:8081/orders productId=2 qty=10
+# http DELETE http://localhost:8082/cancellations/1
+```
+
+- User Stories
+  > 고객이 주문을 하면, 주문정보를 바탕으로 배송이 시작된다.
+  > 고객이 주문을 취소하게되면, 주문정보는 삭제되나, 배송에서는 (사후, 활용 위해) 취소장부를 별도 저장한다.
+  > 주문취소는 반드시 배송취소가 전제되어야 한다. ==> feignclient 사용
+  > 주문과 배송 MSA는 게이트웨이를 통해 고객과 통신한다.
