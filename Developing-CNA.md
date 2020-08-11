@@ -83,6 +83,12 @@ C:\CNA\demo>
 즉, 상품 서비스에서 ProductChanged 이벤트가 발생하면 주문이나 배송 서비스에서 이를 수신 후 각 서비스에 맞는 Biz-Logic을 처리하지만, 편의상 Kafka로부터 메세지 수신만 확인합니다.
    
 # Day2
+- User Stories
+  > 고객이 주문을 하면, 주문정보를 바탕으로 배송이 시작된다.
+  > 고객이 주문을 취소하게되면, 주문정보는 삭제되나, 배송에서는 (사후, 활용 위해) 취소장부를 별도 저장한다.
+  > 주문취소는 반드시 배송취소가 전제되어야 한다. ==> feignclient 사용
+  > 주문과 배송 MSA는 게이트웨이를 통해 고객과 통신한다.
+
 ## 주문/배송을 위한 EventStorming  모델링
 - MSAEZ  툴을 활용 (http://msaez.io/)
 - 이벤트 Trigger 생성시
@@ -177,9 +183,7 @@ public interface CancellationService {
 # http POST http://localhost:8081/orders productId=2 qty=10
 # http DELETE http://localhost:8082/cancellations/1
 ```
+- CancelationService  url을 yml 에 참조하여 사용하도록 설정
 
-- User Stories
-  > 고객이 주문을 하면, 주문정보를 바탕으로 배송이 시작된다.
-  > 고객이 주문을 취소하게되면, 주문정보는 삭제되나, 배송에서는 (사후, 활용 위해) 취소장부를 별도 저장한다.
-  > 주문취소는 반드시 배송취소가 전제되어야 한다. ==> feignclient 사용
-  > 주문과 배송 MSA는 게이트웨이를 통해 고객과 통신한다.
+# Day3
+- CQRS, MView
