@@ -82,6 +82,36 @@ C:\CNA\demo>
     - Event에 대응되는 Policy(폴리시)는 다른 마이크로서비스(팀)에서 수신 합니다.
 즉, 상품 서비스에서 ProductChanged 이벤트가 발생하면 주문이나 배송 서비스에서 이를 수신 후 각 서비스에 맞는 Biz-Logic을 처리하지만, 편의상 Kafka로부터 메세지 수신만 확인합니다.
    
+# Day2
+## 주문/배송을 위한 EventStorming  모델링
+- MSAEZ  툴을 활용 (http://msaez.io/)
+- 이벤트 Trigger 생성시
+  - Post Persist로 해야 생성 후, Key값에 해당하는 주문번호를  Kafka로 전달함.
+  - OrderCenceled의 Cancel command 는 POST 로 설정
+- PolicyHandler.java
+  - policy는 이벤트에 귀를 기울이는  역할.
+  - 주문의 기능을 가져와서 Delivery 처리하도록 하는것
+  - 주문의 정보를 가져와서 내부적으로 처리할 로직을 구현 하는 것.
+```java
+    @StreamListener(KafkaProcessor.INPUT)   // kafka를 해바라기 하고 있는 코드
+    public void wheneverOrdered_Ship(@Payload Ordered ordered){
 
-    
-  
+        if(ordered.isMe()){
+            System.out.println("##### listener Ship : " + ordered.toJson());
+            // TODO 
+        }
+    }
+```
+- context mapping 종류
+  1) ordered 같은 것은 코레오그래피, choreography, : 중간에 연결하고 알아서 처리
+  2) ordercanceled 같은것은  orchestration type : 모든것을 중간 관리 
+- 툴 : 피보탈의 보리스
+- 비기능 - 게이트웨이
+  - DMZ 밖에 노출되는  IP에서 서비스로 라우팅하는 역할
+  - 콩, IBM, Istio ingress , Nginx ...
+- Project > 코드  를 선택하면 ,  order, delivery  를 코드로 자동 생성해줌.
+  - order
+  - delivery
+  - gateway
+  - application.yml 내용 확인
+  - docker 파일 내용 확인
