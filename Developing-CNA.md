@@ -10,6 +10,9 @@
 - 로컬 개발에 필요한 설치SW
   . windows : JDK, IntelliJ
   . CNA 클라우드 실행환경 : Local Ubuntu 18.04
+- 사전학습 
+  - 환경설정 및 설치
+  - http://msaschool.io/#/%EC%84%A4%EA%B3%84--%EA%B5%AC%ED%98%84--%EC%9A%B4%EC%98%81%EB%8B%A8%EA%B3%84/04_%EA%B5%AC%ED%98%84/01_%EC%82%AC%EC%A0%84%ED%95%99%EC%8A%B5
 
 # Day1
 ## EventStorming
@@ -29,6 +32,7 @@
   - Method : POST(생성), GET(조회), PUT/PATCH(수정), DELTE(삭제)
 - HTTPie (https://httpie.org/)
   - 온라인 콘솔 툴임. 
+  - 설치 : https://github.com/TheOpenCloudEngine/uEngine-cloud/wiki/Httpie-%EC%84%A4%EC%B9%98
   - Hands-On Target Server : http://jsonplaceholder.typicode.com/todos
 
 ## 일반적인 CNA  구현
@@ -37,7 +41,7 @@
 - 코딩
   - Aggregate 생성
   - Command 생성
-    - CF : netstat -ano | findstr "PID :8080"
+    - CF : netstat -ano | findstr "PID :808"
   - MVN > demo > Plugins > spring-boot > spring-boot:run  실행하여 tomcat 수행함.
   - console에 "started" 메시지 확인
 ```console
@@ -82,12 +86,14 @@ C:\CNA\demo>
     - Event에 대응되는 Policy(폴리시)는 다른 마이크로서비스(팀)에서 수신 합니다.
 즉, 상품 서비스에서 ProductChanged 이벤트가 발생하면 주문이나 배송 서비스에서 이를 수신 후 각 서비스에 맞는 Biz-Logic을 처리하지만, 편의상 Kafka로부터 메세지 수신만 확인합니다.
    
-# Day2
+# Day2 - 도구기반(MSAEz) CNA구현
 - User Stories
+```
   > 고객이 주문을 하면, 주문정보를 바탕으로 배송이 시작된다.
   > 고객이 주문을 취소하게되면, 주문정보는 삭제되나, 배송에서는 (사후, 활용 위해) 취소장부를 별도 저장한다.
   > 주문취소는 반드시 배송취소가 전제되어야 한다. ==> feignclient 사용
   > 주문과 배송 MSA는 게이트웨이를 통해 고객과 통신한다.
+```
 
 ## 주문/배송을 위한 EventStorming  모델링
 - MSAEZ  툴을 활용 (http://msaez.io/)
@@ -154,8 +160,8 @@ public interface CancellationService {
 
 }
 ```  
-  -  Order 하는 부분ㅇ
-```java
+  -  Order 하는 부분
+```java (order > ... > Order.java)
     @PreRemove
     public void onPreRemove(){
         OrderCanceled orderCanceled = new OrderCanceled();
@@ -187,3 +193,132 @@ public interface CancellationService {
 
 # Day3
 - CQRS, MView
+
+- User Stories
+```
+  > 고객이 주문을 하면, 주문정보를 바탕으로 배송이 시작된다.
+  > 고객이 주문을 취소하게되면, 주문정보는 삭제되나, 배송에서는 (사후, 활용 위해) 취소장부를 별도 저장한다.
+  > 주문취소는 반드시 배송취소가 전제되어야 한다. ==> feignclient 사용
+  > 주문과 배송 MSA는 게이트웨이를 통해 고객과 통신한다.
+
+  추가요청사항
+  > 
+```
+## 이벤트 드리븐 구현 샘플
+- http://msaschool.io/#/%EC%84%A4%EA%B3%84--%EA%B5%AC%ED%98%84--%EC%9A%B4%EC%98%81%EB%8B%A8%EA%B3%84/05_%ED%86%B5%ED%95%A9/03_Event-driven%20%EA%B8%B0%EB%B0%98%20%ED%86%B5%ED%95%A9
+
+## View - Mypage
+- MSAEZ에서
+  - View 추가하여
+  - CQRS 선택 
+  - 속성 orderId, qty, deliveryId, status, productId
+  - create when 
+    - 주문이 발생했을때 View Field에서 EvnetField에 매핑
+    - Ordered - orderId = id,  qty = qty
+  - update when
+    - Shipped - status = Sipped.status
+    - DeliveryCanceled - orderId = orderId
+  - boundedcontext 추가
+    - customercenter
+- 코드 preview
+  - customercenter가 추가됨
+  - ViewHandler 추가됨
+
+## 코딩
+- mypage를 InteliJ에 추가하고 gateway application.yml 에 라이팅정보 추가
+```
+---
+
+spring:
+  profiles: default
+  cloud:
+    gateway:
+      routes:
+        - id: order
+          uri: http://localhost:8081
+          predicates:
+            - Path=/orders/** 
+        - id: delivery
+          uri: http://localhost:8082
+          predicates:
+            - Path=/deliveries/**,/cancellations/**
+        - id: customercenter
+          uri: http://localhost:8083
+          predicates:
+            - Path=/mypage/**
+---
+
+spring:
+  profiles: docker
+  cloud:
+    gateway:
+      routes:
+        - id: order
+          uri: http://order:8080
+          predicates:
+            - Path=/orders/** 
+        - id: delivery
+          uri: http://delivery:8080
+          predicates:
+            - Path=/deliveries/**,/cancellations/**
+        - id: customercenter
+          uri: http://customercenter:8080
+          predicates:
+            - Path=/mypage/**
+
+```
+- customercenter 수행
+  - 조회되는 내용 확인
+  > # http GET http://localhost:8083/mypages/1      
+
+## git에 올리기
+- ubuntu에 mvn 설치
+  - 없다면 설치 : sudo apt-get install maven
+- github에 repository 하나 생성
+  - local\order 폴더로 이동
+```
+# git init
+# git status
+# git add .
+# git commit -m "message"
+# git remote add origin https://github.com/Hirosung/cna-customercenter.git
+# git push -u origin master
+```  
+
+## ubuntu에서 dockerizing
+- git에 올린 소스 다운 받기
+  > git clone https://github.com/Hirosung/cna-order.git
+- cna-order 폴더로 이동
+- mvn으로 컴파일 아카이빙
+  > mvn package
+-  도커라이징 하기
+  - admin26.azurerc.io/cna-order:v1
+  > docker build -t admin26.azurerc.io/cna-order:v1 .
+  - 확인
+  > docker images
+  - push
+  > docker push admin26.azurecr.io/cna-order:v1
+- az acr login
+  >  - az acr login --name (Azure Container Registry 명) --expose-token
+
+
+- 기존 이미지 삭제
+  > docker images
+ 
+## ubuntu에서 kafka
+- 헬름 설정
+  - 쿠버네티스에 카프카 설치 및 실행
+```
+curl https://raw.githubusercontent.com/kubernetes/helm/master/scripts/get | bash
+kubectl --namespace kube-system create sa tiller      # helm 의 설치관리자를 위한 시스템 사용자 생성
+kubectl create clusterrolebinding tiller --clusterrole cluster-admin --serviceaccount=kube-system:tiller
+helm init --service-account tiller
+
+kubectl patch deploy --namespace kube-system tiller-deploy -p '{"spec":{"template":{"spec":{"serviceAccount":"tiller"}}}}'
+
+helm repo add incubator http://storage.googleapis.com/kubernetes-charts-incubator
+helm repo update
+helm install --name my-kafka --namespace kafka incubator/kafka
+```
+  - 수행된 kafka 확인
+  > watch kubectl get all -n kafka
