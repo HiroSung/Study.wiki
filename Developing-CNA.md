@@ -298,12 +298,26 @@ spring:
   > docker images
   - push
   > docker push admin26.azurecr.io/cna-order:v1
-- az acr login
-  >  - az acr login --name (Azure Container Registry 명) --expose-token
-
-
 - 기존 이미지 삭제
   > docker images
+## Azure 로그인
+- 로그인
+```
+# az login -u admin26@gkn2021hotmail.onmicrosoft.com -p skccadmin1234!
+# az aks get-credentials --resource-group admin26-rg --name admin26-aks
+# kubectl config current-context
+	> admin26-aks 
+# kubectl get all
+# kubectl get node
+# kubectl create deploy my-nginx --image=nginx
+# kubectl expose deploy my-nginx --port=8080
+# kubectl create deploy my-nginx2 --image=nginx
+# kubectl exec -it ... my-nginx2 -- /bin/bash
+root@my-nginx2.. # curl http://my-nginx
+root@my-nginx2.. # curl http://my-nginx.default.svc.cluster.local
+                         서비스명.네임스페이스명
+# az acr login --name admin26
+```
  
 ## ubuntu에서 kafka
 - 헬름 설정
@@ -322,3 +336,14 @@ helm install --name my-kafka --namespace kafka incubator/kafka
 ```
   - 수행된 kafka 확인
   > watch kubectl get all -n kafka
+
+# 여기서 부터는 모르겠다...
+- MSA교육 workflowy - https://workflowy.com/s/msa/27a0ioMCzlpV04Ib#/69f581576ade
+
+## Circuit Breaker
+- 배송(delivery) 서비스에 Circuit Breaker 설치
+  - https://workflowy.com/s/msa/27a0ioMCzlpV04Ib#/309912bd8b5e
+## kiali
+## siege
+- Auto Scale-Out 
+  - https://workflowy.com/s/msa/27a0ioMCzlpV04Ib#/175326d687b7
