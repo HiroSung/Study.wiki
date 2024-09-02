@@ -1,5 +1,8 @@
 LLM finetunning (24.09.02~03) / 김형욱 강사
 
+[LLM finetuning-v4.pdf](https://github.com/user-attachments/files/16833394/LLM.finetuning-v4.pdf)
+[colab-20240902T061043Z-001.zip](https://github.com/user-attachments/files/16833387/colab-20240902T061043Z-001.zip)
+
 # LLM fine-tune
 ## Revisit LLMs
  - 대부분의 llm은 Transformer 기반 아키텍처 (2017년 부터~. 구글 개발. 번역모델 개발하기 위해서. RNL계열 . sequence to sequence)
@@ -18,6 +21,7 @@ LLM finetunning (24.09.02~03) / 김형욱 강사
 ## GPT
 - 사전학습을 하지만 Decoder기반 언어 모델
 - 각각의 time step 으로 레이블 하여 예측의 단어를 분류하여 Vocab 사전에서 단어를 선택하게 됨. 
+
 
 ## Transformer
 ### 주요 특징
