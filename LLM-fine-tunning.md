@@ -50,7 +50,29 @@ ForQuestionAnswering
 ForSequenceClassification - CLS를 분류기로 뽑아서 사용
 ForTokenClassification - 각 토큰별로 CLS가 필요할 경우 사용. 예) 문법 분석기?
 
-## Training Language
+## Training Language Model
+
+
+## Fine-tunning
+- 2가지 방법이 있음. 
+- Scratch vs Transfer Learning
+
+### Scratch
+- Training from scratch .. 현재는 거의 사용하지 않음
+
+### Transfer Learning
+- 사전학습 모델. 
+- PLM (Pretrained Language Modeling) 
+
+### Fine-tune 전략
+- Pre-Tran > SFT (Supervised Fine Tunnig) > RLHF (강화학습) > Fine-tunning & in-context learning
+- 실습 (PytorcH, Transformer Trainer API를 사용한 파인튜닝) [5.Fine_tuning_a_model.ipynb](https://colab.research.google.com/drive/1f3yfs-zbfNLtR_e_RPQbomUMsBQnsFre?usp=sharing)
+- chatgpt도 3단계로 적용이 된것임
+
+#### SFT (Supervised Fine Tunnig) 
+#### RLHF (Reinforcement Learning from Human Feedback)
+
+
 
 # 예상문제
 [문제] ffn을 넣어주는 이유 - 비선형성을 넣어주기 위해서임
