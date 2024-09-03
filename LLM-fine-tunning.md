@@ -72,6 +72,74 @@ ForTokenClassification - 각 토큰별로 CLS가 필요할 경우 사용. 예) �
 #### SFT (Supervised Fine Tunnig) 
 #### RLHF (Reinforcement Learning from Human Feedback)
 
+## Question answering model
+- 토큰 단위로 레이블링을 설정함 0/1
+
+- AutoModel 실습 [(https://colab.research.google.com/drive/1BcOBXSYZDu25XUpZvgV79CCH9IU4Xdg9](https://colab.research.google.com/drive/1BcOBXSYZDu25XUpZvgV79CCH9IU4Xdg9?usp=sharing)
+
+# PEFT (Parameter-Efficient Fine-Tuning)
+## Foundation Model
+- 학습시킬 자료가 커질수록 리소스 사용이 커지게됨.
+- 거대 모델을 튜닝까지 할 수 있을까? 메모리 효율적 사용위해서 사용된 모델이  PEFT 모델임
+
+## 적용방법
+1. Prompt-based method
+2. Adater modules 
+
+## prefix-tuning
+- BERT 모델. 서비스하고자 하는 구성에 따라 모델이 생성될것인데, attention layer 에 가변적 Prefix 에 해당하는 토큰들만 학습을 시킴
+
+## prompt tuning
+- prefix-tunig을 발전시킨것.
+- 입력 토큰만 학습
+
+## LoRA
+- 가장 인기 있는 방법
+- attention layer에 Query / Key / Value 로 인덱싱 하는 행렬이 바뀔 경우 Transformer 역할이 커지게 되어. 해당 부분에  LoRA를 적용함. 
+- 성능도 좋고, 업데이트 하는 파라미터 수도 적어서 연산에 필요한 메모리가 적게 사용됨
+- LoRA 실습 https://colab.research.google.com/drive/1lr0nTEEaq5gEL8jghNCdFldiNImZ0iLO?usp=sharing
+
+## Instruction tuning
+
+
+## huggingface
+- accesstocken - write / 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
+- mistralai/Mistral-7B-v0.1 / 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
+
+
+# Instruction tuning
+- 답변 완성쪽에 튜닝이 되어 있다면 원하는 답변을 하기 위해서 fine tuning 하게 됨. 
+- SFT (지도적강화학습) 의 하나의 방법
+
+## 학습방법은?
+- gpt 모델 학습시 기존의 알고리즘과 동일하고 data-set만 달라짐
+- step1. Dataset 구축 > step2. 튜닝 구축 .
+- 요즘은 instruction도 AI를 통해서 생성. ChatGPT4, Gemini ...
+- Alpaca Dataset ( GPT-3.5 (text-davinci-003) https://crfm.stanford.edu/2023/03/13/alpaca.html)
+
+- Instruction tuning with GTP4 / https://github.com/Instruction-Tuning-with-GPT-4/GPT-4-LLM#how-good-is-the-data
+- wandb 딥러닝 사용하는 사용자가 많이 사용함
+
+### Alpaca 데이터셋을 사용한 Llama 모델 instruction tuning
+- https://colab.research.google.com/drive/1tMDXTngStJ3uODfkh3HjJzG084A25hcW?usp=sharing
+
+#### want db 
+- https://wandb.ai/manchiro-sk (manchiro@gmail.com)
+- api key / 4a3adb7003907aacaebb23a7bc8db5489631351a
+- wandb.Artifact
+View project at https://wandb.ai/manchiro-sk/alpaca_ft
+View run at https://wandb.ai/manchiro-sk/alpaca_ft/runs/zvrceil5
+
+
+## RLHF 
+- (Reinforcement Learning from Human Feedback) / 강화학습
+- InstructGPT . PPO(보상모델의 보상치를 높임) / DPO (보상모델없이 사람의 선호도로 학습하는 알고리즘. 선호.비선호 문서를 주고 바로 학습)
+- PPO 방식을 더 강건하고 학습알고리즘 적용을 위한 방법이 개발되어야 함.
+- 적용방법
+  . 3단계로 진행
+- 정책모델 . 상황에 올바른 결정을 내리도록 하는것.
+- DPO 실습 https://colab.research.google.com/drive/1uugTDKSJvpoLYfz5ntT6qL7uEFRpt-U_?usp=sharing
+
 
 
 # 예상문제
